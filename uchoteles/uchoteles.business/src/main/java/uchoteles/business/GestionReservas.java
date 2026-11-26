@@ -3,7 +3,8 @@ package uchoteles.business;
 import java.time.LocalDate;
 import java.util.List;
 
-import uchoteles.common.*;
+import uchoteles.common.domain.*;
+import uchoteles.common.interfaces.*;
 
 public class GestionReservas implements IGestionReservasUsuario, IGestionReservasGerente {
 	

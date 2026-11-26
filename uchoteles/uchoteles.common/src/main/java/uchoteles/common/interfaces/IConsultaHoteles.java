@@ -1,7 +1,9 @@
-package uchoteles.common;
+package uchoteles.common.interfaces;
 
 import java.time.LocalDate;
 import java.util.List;
+
+import uchoteles.common.domain.*;
 
 public interface IConsultaHoteles {
 	

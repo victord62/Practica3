@@ -1,4 +1,4 @@
-package uchoteles.common;
+package uchoteles.common.domain;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;

@@ -1,6 +1,8 @@
-package uchoteles.common;
+package uchoteles.common.interfaces;
 
 import java.util.List;
+
+import uchoteles.common.domain.*;
 
 public interface IHotelesDAO {
 	

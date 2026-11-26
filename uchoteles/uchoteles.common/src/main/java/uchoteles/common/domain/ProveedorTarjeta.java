@@ -1,4 +1,4 @@
-package uchoteles.common;
+package uchoteles.common.domain;
 
 public enum ProveedorTarjeta {
 	MASTERCARD, VISA, AMERICAN_EXPRESS
