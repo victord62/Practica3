@@ -1,6 +1,5 @@
 package uchoteles.business;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import uchoteles.common.domain.*;
@@ -66,12 +65,5 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 	@Override
 	public List<Hotel> buscarHotelLocalidad(String localidad) {
 		return hotelesDAO.hotelesPorLocalidad(localidad);
-	}
-
-	@Override
-	public List<Habitacion> consultarDisponibilidadHabitaciones(LocalDate fechaEntrada, LocalDate fechaSalida,
-			Hotel h) {
-		// TODO ??
-		return null;
 	}
 }

@@ -55,4 +55,11 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 	public List<Reserva> consultarReservas(Hotel h) {
 		return reservasDAO.reservasPorHotel(h.getIdHotel());
 	}
+
+	@Override
+	public List<Habitacion> consultarDisponibilidadHabitaciones(LocalDate fechaEntrada, 
+			LocalDate fechaSalida, Hotel h) {
+		// TODO ??
+		return null;
+	}
 }

@@ -15,4 +15,7 @@ public interface IGestionReservasUsuario {
 	public Reserva cancelarReserva(int idReserva, String dni);
 	
 	public Reserva consultarReserva(int idReserva, String dni);
+	
+	public List<Habitacion> consultarDisponibilidadHabitaciones(
+			LocalDate fechaEntrada, LocalDate fechaSalida, Hotel h);
 }
