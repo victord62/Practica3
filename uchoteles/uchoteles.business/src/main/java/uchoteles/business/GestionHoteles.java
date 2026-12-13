@@ -3,6 +3,7 @@ package uchoteles.business;
 import java.util.List;
 
 import uchoteles.common.domain.*;
+import uchoteles.common.exceptions.InvalidDataException;
 import uchoteles.common.interfaces.*;
 
 public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
@@ -11,14 +12,36 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 
 	@Override
 	public List<Habitacion> consultarTiposHabitaciones(Hotel h) {
+		if (h == null) {
+			throw new IllegalArgumentException();
+		}
+		
 		Hotel hotelActual = hotelesDAO.hotel(h.getIdHotel());
 		return hotelActual.getHabitaciones();
 	}
 
 	@Override
 	public Habitacion agregarTipoHabitacion(Hotel h, Habitacion r) {
+		if ((h == null) || (r == null)) {
+			throw new IllegalArgumentException();
+		}
+		
 		Hotel hotelActual = hotelesDAO.hotel(h.getIdHotel());
+		
+		// el hotel indicado no aparece en la capa de datos
+		if (hotelActual == null) {
+			throw new InvalidDataException();
+		}
+		
 		List<Habitacion> habitaciones = hotelActual.getHabitaciones();
+		
+		// el hotel ya tiene habitaciones del tipo de la habitacion indicada
+		for (Habitacion habitacion : habitaciones) {
+			if (habitacion.getTipo().equals(r.getTipo())) {
+				return null;
+			}
+		}
+		
 		habitaciones.add(r);
 		hotelActual.setHabitaciones(habitaciones);
 		hotelesDAO.modificarHotel(hotelActual);
@@ -27,9 +50,18 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 
 	@Override
 	public Habitacion modificarTipoHabitacion(Hotel h, Habitacion r) {
-		Hotel hotelActual = hotelesDAO.hotel(h.getIdHotel());
-		List<Habitacion> habitaciones = hotelActual.getHabitaciones();
+		if ((h == null) || (r == null)) {
+			throw new IllegalArgumentException();
+		}
 		
+		Hotel hotelActual = hotelesDAO.hotel(h.getIdHotel());
+		
+		// el hotel indicado no aparece en la capa de datos
+		if (hotelActual == null) {
+			throw new InvalidDataException();
+		}
+		
+		List<Habitacion> habitaciones = hotelActual.getHabitaciones();
 		boolean encontrado = false;
 		int posicion = 0;
 		
@@ -49,9 +81,24 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 
 	@Override
 	public Habitacion eliminarTipoHabitacion(Hotel h, Habitacion r) {
+		if ((h == null) || (r == null)) {
+			throw new IllegalArgumentException();
+		}
+		
 		Hotel hotelActual = hotelesDAO.hotel(h.getIdHotel());
+
+		// el hotel indicado no aparece en la capa de datos
+		if (hotelActual == null) {
+			throw new InvalidDataException();
+		}
+		
 		List<Habitacion> habitaciones = hotelActual.getHabitaciones();
-		habitaciones.remove(r);
+		
+		// la habitacion indicada no aparece en el hotel, no se borra nada
+		if (habitaciones.remove(r) == false) {
+			return null;
+		}
+		
 		hotelActual.setHabitaciones(habitaciones);
 		hotelesDAO.modificarHotel(hotelActual);
 		return r;
@@ -59,11 +106,19 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 
 	@Override
 	public Hotel buscarHotelNombre(String nombre) {
+		if ((nombre == null) || (nombre.trim().length() == 0)) {
+			throw new IllegalArgumentException();
+		}
+		
 		return hotelesDAO.hotelPorNombre(nombre);
 	}
 
 	@Override
 	public List<Hotel> buscarHotelLocalidad(String localidad) {
+		if ((localidad == null) || (localidad.trim().length() == 0)) {
+			throw new IllegalArgumentException();
+		}
+		
 		return hotelesDAO.hotelesPorLocalidad(localidad);
 	}
 }
