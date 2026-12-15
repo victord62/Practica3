@@ -1,6 +1,8 @@
 package uchoteles.business;
 
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +15,12 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 	
 	private IReservasDAO reservasDAO;
 	private IHotelesDAO hotelesDAO;
+	
+	// TODO: PROVISIONAL, NO VALIDO PARA BEANS
+	public GestionReservas(IReservasDAO reservasDAO, IHotelesDAO hotelesDAO) {
+		this.reservasDAO = reservasDAO;
+		this.hotelesDAO = hotelesDAO;
+	}
 	
 	@Override
 	public Reserva crearReserva(LocalDate fechaEntrada, LocalDate fechaSalida, 
@@ -52,11 +60,11 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 	}
 	
 	/**
-	 * Metodo para confirmar una reserva previemente creada la cual tenia 
-	 * algunos detalles pendientes por incluir: los datos de pago, los 
-	 * datos del cliente que realiza la reserva, o ambos.
+	 * Metodo para confirmar una reserva previamente creada la cual tenia 
+	 * pendiente por incorporar los datos de pago y los datos del cliente
+	 * asociados a dicha reserva.
 	 * 
-	 * @param r la reserva que se desea confirmar con sus datos completos
+	 * @param r la reserva que se desea confirmar con todos sus datos
 	 * @param h el hotel para el cual se realiza una reserva de habitaciones
 	 * @return la reserva resultante
 	 */
@@ -70,50 +78,92 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			throw new IllegalArgumentException();
 		}
 		
-		Hotel hotelActual = hotelesDAO.hotel(h.getIdHotel());
+		if (comprobarDatosPago(r.getDatosPago()) == false) {
+			throw new InvalidDataException();
+		}
 		
-		// el hotel indicado no aparece en la capa de datos
+		Hotel hotelActual = hotelesDAO.hotel(h.getIdHotel());
 		if (hotelActual == null) {
 			throw new InvalidDataException();
 		}
 		
-		List<Reserva> reservas = hotelActual.getReservas();
-		boolean encontrado = false;
+		Reserva reservaActual = reservasDAO.reserva(r.getIdReserva());
+		boolean existe = false;
+		
+		if (reservaActual != null) {
+			existe = true;
+			
+			if (reservaActual.isCompletada()) {
+				throw new InvalidOperationException();
+			}
+			
+			// se ha excedido el periodo maximo para confirmar la reserva
+			LocalDateTime fechaAhora = LocalDateTime.now();
+			if (Duration.between(reservaActual.getFechaRealizacion(), fechaAhora).compareTo(Duration.ofSeconds(600)) > 0) {
+				throw new InvalidOperationException();
+			}
+		}
+		
+		List<Reserva> reservasHotel = hotelActual.getReservas();
+		boolean encontrada = false;
 		int posicion = 0;
 		
-		while ((posicion < reservas.size()) && encontrado == false) {
-			Reserva reservaActual = reservas.get(posicion);
+		while ((posicion < reservasHotel.size()) && encontrada == false) {
+			Reserva reservaHotel = reservasHotel.get(posicion);
 			
-			if (reservaActual.getIdReserva() == r.getIdReserva()) {
-				encontrado = true;
+			if (reservaHotel.getIdReserva() == r.getIdReserva()) {
+				encontrada = true;
 				
-				boolean fechaRealizacion = (reservaActual.getFechaRealizacion() == r.getFechaRealizacion());
-				boolean fechaEntrada = (reservaActual.getFechaEntrada() == r.getFechaEntrada());
-				boolean fechaSalida = (reservaActual.getFechaSalida() == r.getFechaSalida());
-				boolean habitaciones = (reservaActual.getReservasHabitacion().equals(r.getReservasHabitacion()));
+				boolean fechaRealizacion = (reservaHotel.getFechaRealizacion() == r.getFechaRealizacion());
+				boolean fechaEntrada = (reservaHotel.getFechaEntrada() == r.getFechaEntrada());
+				boolean fechaSalida = (reservaHotel.getFechaSalida() == r.getFechaSalida());
+				boolean habitaciones = (reservaHotel.getReservasHabitacion().equals(r.getReservasHabitacion()));
 				
 				// se han modificado parametros de la reserva previamente establecidos
 				if (!fechaRealizacion || !fechaEntrada || !fechaSalida || !habitaciones) {
 					throw new InvalidDataException();
 				}
-					
-				// la reserva ya fue confirmada previamente
-				if (reservaActual.isCompletada()) {
-					return null;
-				}
 			}
+			posicion++;
 		}
 		
-		// el hotel indicado no contiene la reserva indicada
-		if (encontrado == false) {
+		// la reserva esta registrada pero no es del hotel indicado
+		if (existe == true && encontrada == false) {
 			throw new InvalidDataException();
 		}
 		
-		if (reservasDAO.reserva(r.getIdReserva()) != null) {
-			return reservasDAO.modificarReserva(r);
-		} else {
+		// la reserva ni esta registrada ni se encuentra
+		if (existe == false && encontrada == false) {
 			return null;
 		}
+		
+		return reservasDAO.modificarReserva(r);
+	}
+	
+	/**
+	 * Metodo auxiliar para comprobar la validez de los datos de pago
+	 * @param datosPago los datos de pago que se desean comprobar
+	 * @return true si son validos, false si no lo son
+	 */
+	private boolean comprobarDatosPago(DatosPago datosPago) {
+		LocalDateTime fechaActual = LocalDateTime.now();
+		int mesActual = fechaActual.getMonthValue();
+		int anhoActual = fechaActual.getYear();
+		int mesCaducidad = datosPago.getMesCaducidad();
+		int anhoCaducidad = datosPago.getAnhoCaducidad();
+		boolean valido = true;
+		
+		if (anhoCaducidad <= anhoActual) {
+			if (anhoCaducidad == anhoActual) {
+				if (mesCaducidad < mesActual) {
+					valido = false;
+				}
+			} else {
+				valido = false;
+			}
+		}
+		
+		return valido;
 	}
 	
 	@Override
