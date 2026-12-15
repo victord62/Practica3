@@ -10,6 +10,6 @@
   <artifactId>uchoteles.dao</artifactId>
   
   <build>
-    <finalName>uchoteles.dao</finalName>
+    <finalName>UCHotelesDAO</finalName>
   </build>
 </project>

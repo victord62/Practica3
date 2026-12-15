@@ -10,6 +10,6 @@
   <artifactId>uchoteles.common</artifactId>
   
   <build>
-    <finalName>uchoteles.common</finalName>
+    <finalName>UCHotelesCommon</finalName>
   </build>
 </project>
