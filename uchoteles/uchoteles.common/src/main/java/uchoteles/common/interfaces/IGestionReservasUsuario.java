@@ -3,8 +3,10 @@ package uchoteles.common.interfaces;
 import java.time.LocalDate;
 import java.util.List;
 
+import jakarta.ejb.Local;
 import uchoteles.common.domain.*;
 
+@Local
 public interface IGestionReservasUsuario {
 	
 	public Reserva crearReserva(LocalDate fechaEntrada, LocalDate fechaSalida, 

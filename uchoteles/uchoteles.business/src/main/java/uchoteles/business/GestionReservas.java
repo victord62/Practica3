@@ -7,13 +7,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import jakarta.ejb.EJB;
+import jakarta.ejb.Stateless;
 import uchoteles.common.domain.*;
 import uchoteles.common.exceptions.*;
 import uchoteles.common.interfaces.*;
 
+@Stateless
 public class GestionReservas implements IGestionReservasUsuario, IGestionReservasGerente {
 	
+	@EJB
 	private IReservasDAO reservasDAO;
+	
+	@EJB
 	private IHotelesDAO hotelesDAO;
 	
 	// TODO: PROVISIONAL, NO VALIDO PARA BEANS

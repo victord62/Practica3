@@ -2,8 +2,10 @@ package uchoteles.common.interfaces;
 
 import java.util.List;
 
+import jakarta.ejb.Local;
 import uchoteles.common.domain.*;
 
+@Local
 public interface IHotelesDAO {
 	
 	public List<Hotel> hoteles();
