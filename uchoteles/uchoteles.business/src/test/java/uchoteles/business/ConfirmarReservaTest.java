@@ -6,7 +6,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -23,6 +22,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 
 import uchoteles.common.domain.Categoria;
 import uchoteles.common.domain.DatosCliente;
@@ -122,7 +122,7 @@ public class ConfirmarReservaTest {
 		sut = new GestionReservas(mockReservasDAO, mockHotelesDAO);
 		
 		LocalDateTime fechaTest = LocalDateTime.parse("2026-10-26T12:00");
-		mockFecha = mockStatic(LocalDateTime.class);
+		mockFecha = Mockito.mockStatic(LocalDateTime.class, Mockito.CALLS_REAL_METHODS);
 		mockFecha.when(() -> LocalDateTime.now()).thenReturn(fechaTest);
 	}
 	
