@@ -34,8 +34,6 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 		}
 		
 		Hotel hotelActual = hotelesDAO.hotel(hotel.getIdHotel());
-		
-		// el hotel indicado no aparece en la capa de datos
 		if (hotelActual == null) {
 			throw new InvalidDataException();
 		}
@@ -128,15 +126,13 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			throw new IllegalArgumentException();
 		}
 		
-		Reserva reserva = reservasDAO.reserva(idReserva);
-		
-		// la reserva indicada no aparece en la capa de datos
-		if (reserva == null) {
+		Reserva reservaActual = reservasDAO.reserva(idReserva);
+		if (reservaActual == null) {
 			throw new InvalidDataException();
 		}
 		
-		if ((reserva.getDatosCliente().getDni().equals(dni))) {
-			return reservasDAO.eliminarReserva(reserva);
+		if ((reservaActual.getDatosCliente().getDni().equals(dni))) {
+			return reservasDAO.eliminarReserva(reservaActual);
 		} else {
 			return null;
 		}
@@ -152,15 +148,13 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			throw new IllegalArgumentException();
 		}
 		
-		Reserva reserva = reservasDAO.reserva(idReserva);
-		
-		// la reserva indicada no aparece en la capa de datos
-		if (reserva == null) {
+		Reserva reservaActual = reservasDAO.reserva(idReserva);
+		if (reservaActual == null) {
 			throw new InvalidDataException();
 		}
 		
-		if ((reserva.getDatosCliente().getDni().equals(dni))) {
-			return reserva;
+		if ((reservaActual.getDatosCliente().getDni().equals(dni))) {
+			return reservaActual;
 		} else {
 			return null;
 		}
@@ -174,7 +168,7 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 		
 		return reservasDAO.reservasPorHotel(h.getIdHotel());
 	}
-
+	
 	@Override
 	public List<Habitacion> consultarDisponibilidadHabitaciones(LocalDate fechaEntrada, 
 			LocalDate fechaSalida, Hotel h) {
@@ -191,8 +185,6 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 		}
 		
 		Hotel hotelActual = hotelesDAO.hotel(h.getIdHotel());
-		
-		// el hotel indicado no aparece en la capa de datos
 		if (hotelActual == null) {
 			throw new InvalidDataException();
 		}
@@ -201,7 +193,7 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 		List<Habitacion> habitaciones = hotelActual.getHabitaciones();
 		Map<TipoHabitacion, Integer> habitacionesRef = new HashMap<>();
 		
-		// optimizacion algoritmica
+		// optimizacion de algoritmo
 		for (int i = 0; i < habitaciones.size(); i++) {
 			habitacionesRef.put(habitaciones.get(i).getTipo(), i);
 		}
