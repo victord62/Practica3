@@ -19,3 +19,8 @@ jobs:
       
       - run: mvn -B clean test package
         working-directory: uchoteles
+      
+      - uses: actions/upload-artifact@v7
+        with:
+          name: uchoteles.zip
+          path: ./Practica3/
