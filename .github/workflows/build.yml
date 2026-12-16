@@ -23,4 +23,4 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: uchoteles.zip
-          path: ./Practica3/
+          path: ./uchoteles/
