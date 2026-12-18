@@ -2,7 +2,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" 
 	xmlns:f="http://xmlns.jcp.org/jsf/core"
-	xmlns:h="http://xmlns.jcp.org/jsf/html">
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
 	
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -10,5 +11,11 @@
 	</head>
 	<h:body>
 		<h1>UCHoteles</h1>
+		<h2>Buscar hotel por nombre:</h2>
+		<h:form>
+			<h:outputLabel value="Nombre del hotel:" />
+			<h:inputText value="#{consultaHotelesBean.nombre}" required="true" pt:required="required" />
+			<h:commandButton action="#{consultaHotelesBean.consultarPorNombre}" value="Buscar" />
+		</h:form>
 	</h:body>
 </html>
