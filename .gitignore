@@ -2,17 +2,22 @@
 uchoteles/.classpath
 uchoteles/.project
 
-/uchoteles/uchoteles.business/target
-/uchoteles/uchoteles.business/.settings
-uchoteles/uchoteles.business/.classpath
-uchoteles/uchoteles.business/.project
-
 /uchoteles/uchoteles.common/target
 /uchoteles/uchoteles.common/.settings
 uchoteles/uchoteles.common/.classpath
 uchoteles/uchoteles.common/.project
 
+/uchoteles/uchoteles.business/target
+/uchoteles/uchoteles.business/.settings
+uchoteles/uchoteles.business/.classpath
+uchoteles/uchoteles.business/.project
+
 /uchoteles/uchoteles.dao/target
 /uchoteles/uchoteles.dao/.settings
 uchoteles/uchoteles.dao/.classpath
 uchoteles/uchoteles.dao/.project
+
+/uchoteles/uchoteles.ear/target
+/uchoteles/uchoteles.ear/.settings
+uchoteles/uchoteles.ear/.classpath
+uchoteles/uchoteles.ear/.project
