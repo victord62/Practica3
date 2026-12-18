@@ -1,9 +1,12 @@
 package uchoteles.dao;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import uchoteles.common.domain.Hotel;
 import uchoteles.common.interfaces.IHotelesDAO;
@@ -16,43 +19,82 @@ public class HotelesDAO implements IHotelesDAO {
 	
 	@Override
 	public List<Hotel> hoteles() {
-		// TODO Auto-generated method stub
-		return null;
+		String jpql = "SELECT h FROM Hotel h";
+		return em.createQuery(jpql, Hotel.class)
+				.getResultList();
 	}
 	
 	@Override
 	public Hotel hotel(int idHotel) {
-		// TODO Auto-generated method stub
-		return null;
+		return em.find(Hotel.class, idHotel);
 	}
 	
 	@Override
 	public Hotel crearHotel(Hotel h) {
-		// TODO Auto-generated method stub
-		return null;
+		em.persist(h);
+		return h;
 	}
 	
 	@Override
 	public Hotel modificarHotel(Hotel h) {
-		// TODO Auto-generated method stub
-		return null;
+		Hotel hotelActual = em.find(Hotel.class, h.getIdHotel());
+		
+		if (hotelActual == null) {
+			throw new EntityNotFoundException();
+		} else {
+			hotelActual.setNombre(h.getNombre());
+			hotelActual.setDireccion(h.getDireccion());
+			hotelActual.setLocalidad(h.getLocalidad());
+			hotelActual.setCategoria(h.getCategoria());
+			hotelActual.setReservas(h.getReservas());
+			hotelActual.setHabitaciones(h.getHabitaciones());
+		}
+		
+		return hotelActual;
 	}
 	
 	@Override
 	public Hotel eliminarHotel(Hotel h) {
-		// TODO Auto-generated method stub
-		return null;
+		Hotel hotelActual = em.find(Hotel.class, h.getIdHotel());
+		
+		if (hotelActual == null) {
+			throw new EntityNotFoundException();
+		} else {
+			em.remove(hotelActual);
+		}
+		
+		return hotelActual;
 	}
 	
 	@Override
 	public Hotel hotelPorNombre(String nombre) {
-		// TODO Auto-generated method stub
-		return null;
+		Hotel hotelActual;
+		
+		try {
+			String jpql = "SELECT h FROM Hotel h WHERE h.nombre = :nombre";
+			hotelActual = em.createQuery(jpql, Hotel.class)
+					.setParameter("nombre", nombre)
+					.getSingleResult();
+		} catch (NoResultException e) { 
+			hotelActual = null;
+		}
+		
+		return hotelActual;
 	}
 	
 	@Override
 	public List<Hotel> hotelesPorLocalidad(String localidad) {
-		// TODO Auto-generated method stub
-		return null;
+		List<Hotel> hotelesActuales;
+		
+		try {
+			String jpql = "SELECT h FROM Hotel h WHERE h.localidad = :localidad";
+			hotelesActuales = em.createQuery(jpql, Hotel.class)
+					.setParameter("localidad", localidad)
+					.getResultList();
+		} catch (NoResultException e) { 
+			hotelesActuales = new ArrayList<Hotel>();
+		}
+		
+		return hotelesActuales;
 	}
 }
