@@ -15,9 +15,10 @@
   </properties>
   
   <modules>
-    <module>uchoteles.business</module>
     <module>uchoteles.common</module>
+    <module>uchoteles.business</module>
     <module>uchoteles.dao</module>
+    <module>uchoteles.ear</module>
   </modules>
   
   <build>
