@@ -17,6 +17,11 @@ uchoteles/uchoteles.business/.project
 uchoteles/uchoteles.dao/.classpath
 uchoteles/uchoteles.dao/.project
 
+/uchoteles/uchoteles.web/target
+/uchoteles/uchoteles.web/.settings
+uchoteles/uchoteles.web/.classpath
+uchoteles/uchoteles.web/.project
+
 /uchoteles/uchoteles.ear/target
 /uchoteles/uchoteles.ear/.settings
 uchoteles/uchoteles.ear/.classpath
