@@ -2,12 +2,16 @@ package uchoteles.business;
 
 import java.util.List;
 
+import jakarta.ejb.EJB;
+import jakarta.ejb.Stateless;
 import uchoteles.common.domain.*;
 import uchoteles.common.exceptions.InvalidDataException;
 import uchoteles.common.interfaces.*;
 
+@Stateless
 public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 	
+	@EJB
 	private IHotelesDAO hotelesDAO;
 	
 	public GestionHoteles() {}
