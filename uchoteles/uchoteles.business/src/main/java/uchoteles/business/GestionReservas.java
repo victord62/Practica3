@@ -22,7 +22,8 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 	@EJB
 	private IHotelesDAO hotelesDAO;
 	
-	// TODO: PROVISIONAL, NO VALIDO PARA BEANS
+	public GestionReservas() {}
+	
 	public GestionReservas(IReservasDAO reservasDAO, IHotelesDAO hotelesDAO) {
 		this.reservasDAO = reservasDAO;
 		this.hotelesDAO = hotelesDAO;

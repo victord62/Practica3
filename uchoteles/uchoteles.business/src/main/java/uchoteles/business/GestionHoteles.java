@@ -9,7 +9,9 @@ import uchoteles.common.interfaces.*;
 public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 	
 	private IHotelesDAO hotelesDAO;
-
+	
+	public GestionHoteles() {}
+	
 	@Override
 	public List<Habitacion> consultarTiposHabitaciones(Hotel h) {
 		if (h == null) {
