@@ -4,17 +4,17 @@ import java.util.List;
 
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
+import lombok.NoArgsConstructor;
 import uchoteles.common.domain.*;
 import uchoteles.common.exceptions.InvalidDataException;
 import uchoteles.common.interfaces.*;
 
 @Stateless
+@NoArgsConstructor
 public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 	
 	@EJB
 	private IHotelesDAO hotelesDAO;
-	
-	public GestionHoteles() {}
 	
 	@Override
 	public List<Habitacion> consultarTiposHabitaciones(Hotel h) {

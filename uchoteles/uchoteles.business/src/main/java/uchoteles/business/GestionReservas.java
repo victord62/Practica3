@@ -9,11 +9,13 @@ import java.util.Map;
 
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
+import lombok.NoArgsConstructor;
 import uchoteles.common.domain.*;
 import uchoteles.common.exceptions.*;
 import uchoteles.common.interfaces.*;
 
 @Stateless
+@NoArgsConstructor
 public class GestionReservas implements IGestionReservasUsuario, IGestionReservasGerente {
 	
 	@EJB
@@ -21,8 +23,6 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 	
 	@EJB
 	private IHotelesDAO hotelesDAO;
-	
-	public GestionReservas() {}
 	
 	public GestionReservas(IReservasDAO reservasDAO, IHotelesDAO hotelesDAO) {
 		this.reservasDAO = reservasDAO;
