@@ -250,6 +250,10 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 		List<Habitacion> habitaciones = hotelActual.getHabitaciones();
 		Map<TipoHabitacion, Integer> habitacionesRef = new HashMap<>();
 		
+		if ((reservas == null) || (reservas.size() == 0)) {
+			return habitaciones;
+		}
+		
 		// optimizacion de algoritmo
 		for (int i = 0; i < habitaciones.size(); i++) {
 			habitacionesRef.put(habitaciones.get(i).getTipo(), i);
