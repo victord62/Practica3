@@ -10,11 +10,27 @@
 	</head>
 	<h:body>
 		<h1>Lista de hoteles</h1>
-		
 		<h:form>
-			<h:outputText value="#{consultaHotelesBean.nombre}. "/>
-			<h:outputText value="#{consultaHotelesBean.localidad}. "/>
-			<h:outputText value="#{consultaHotelesBean.direccion}. "/>
+			<h:dataTable value="#{consultaHotelesBean.hoteles}" var="hotel" border="1">
+				<h:column>
+					<f:facet name="header">Hotel</f:facet>
+					<h:outputText value="#{hotel.nombre}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Localidad</f:facet>
+					<h:outputText value="#{hotel.localidad}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Dirección</f:facet>
+					<h:outputText value="#{hotel.direccion}" />
+				</h:column>
+				<h:column>
+					<h:commandButton value="Ver disponibilidad" />
+				</h:column>
+			</h:dataTable>
+		</h:form>
+		<br />
+		<h:form>
 			<h:button value="Ir a la página de inicio" outcome="inicio.xhtml" />
 		</h:form>
 	</h:body>

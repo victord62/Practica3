@@ -17,5 +17,11 @@
 			<h:inputText value="#{consultaHotelesBean.nombre}" required="true" pt:required="required" />
 			<h:commandButton action="#{consultaHotelesBean.consultarPorNombre}" value="Buscar" />
 		</h:form>
+		<h2>Buscar hoteles por localidad:</h2>
+		<h:form>
+			<h:outputLabel value="Nombre de la localidad:" />
+			<h:inputText value="#{consultaHotelesBean.localidad}" required="true" pt:required="required" />
+			<h:commandButton action="#{consultaHotelesBean.consultarPorLocalidad}" value="Buscar" />
+		</h:form>
 	</h:body>
 </html>

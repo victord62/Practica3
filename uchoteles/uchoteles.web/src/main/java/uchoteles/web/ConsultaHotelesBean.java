@@ -1,5 +1,8 @@
 package uchoteles.web;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.context.FacesContext;
@@ -15,11 +18,11 @@ import uchoteles.common.interfaces.IConsultaHoteles;
 public class ConsultaHotelesBean {
 	
 	@EJB
-	private IConsultaHoteles negocio;
+	private IConsultaHoteles hotelesNegocio;
 	
 	private String nombre;
 	private String localidad;
-	private String direccion;
+	private List<Hotel> hoteles;
 	
 	public String consultarPorNombre() {
 		if ((nombre == null) || (nombre.trim().length() == 0)) {
@@ -28,24 +31,52 @@ public class ConsultaHotelesBean {
 			return "error.xhtml";
 		}
 		
-		Hotel hotel = null;
+		Hotel hotelActual = null;
 		
 		try {
-			hotel = negocio.buscarHotelNombre(nombre);
+			hotelActual = hotelesNegocio.buscarHotelNombre(nombre);
 		} catch (Exception e) {
 			String mensaje = "Sucedió un error inesperado al intentar realizar la consulta.";
 			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
 			return "error.xhtml";
 		}
 		
-		if (hotel == null) {
+		if (hotelActual == null) {
 			String mensaje = "No se pudo encontrar el hotel indicado.";
 			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
 			return "error.xhtml";
 			
 		} else {
-			localidad = hotel.getLocalidad();
-			direccion = hotel.getDireccion();
+			hoteles = new ArrayList<Hotel>();
+			hoteles.add(hotelActual);
+			return "hotelesConsulta.xhtml";
+		}
+	}
+	
+	public String consultarPorLocalidad() {
+		if ((localidad == null) || (localidad.trim().length() == 0)) {
+			String mensaje = "El nombre introducido no es una cadena de texto válida.";
+			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
+			return "error.xhtml";
+		}
+		
+		List<Hotel> hotelesActuales = null;
+		
+		try {
+			hotelesActuales = hotelesNegocio.buscarHotelLocalidad(localidad);
+		} catch (Exception e) {
+			String mensaje = "Sucedió un error inesperado al intentar realizar la consulta.";
+			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
+			return "error.xhtml";
+		}
+		
+		if ((hotelesActuales == null) || (hotelesActuales.size() == 0)) {
+			String mensaje = "No se pudieron encontrar hoteles en la localidad indicada.";
+			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
+			return "error.xhtml";
+			
+		} else {
+			hoteles = hotelesActuales;
 			return "hotelesConsulta.xhtml";
 		}
 	}
