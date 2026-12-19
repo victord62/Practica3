@@ -11,9 +11,30 @@
 	<h:body>
 		<h1>Disponibilidad de habitaciones</h1>
 		<h:form>
-			<h:outputText value="#{consultaDisponibilidadBean.nombre}. "/>
-			<h:outputText value="#{consultaDisponibilidadBean.fechaEntrada}. "/>
-			<h:outputText value="#{consultaDisponibilidadBean.fechaSalida}. "/>
+			<h:outputText value="#{consultaDisponibilidadBean.hotel.nombre}: "/>
+			<h:outputText value="Desde el #{consultaDisponibilidadBean.fechaEntrada} "/>
+			<h:outputText value="hasta el #{consultaDisponibilidadBean.fechaSalida}. "/>
+			<br /><br />
+			<h:dataTable value="#{consultaDisponibilidadBean.habitaciones}" var="habitacion" border="1">
+				<h:column>
+					<f:facet name="header">Tipo Habitacion</f:facet>
+					<h:outputText value="#{habitacion.tipo.nombre}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Disponibles</f:facet>
+					<h:outputText value="#{habitacion.existentes}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Precio por habitación</f:facet>
+					<h:outputText value="#{habitacion.precioPorNoche}" />
+				</h:column>
+				<h:column>
+					<h:commandButton value="Reservar" />
+				</h:column>
+			</h:dataTable>
+		</h:form>
+		<br />
+		<h:form>
 			<h:button value="Ir a la página de inicio" outcome="inicio.xhtml" />
 		</h:form>
 	</h:body>

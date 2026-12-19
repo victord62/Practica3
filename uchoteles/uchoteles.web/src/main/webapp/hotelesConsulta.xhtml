@@ -36,7 +36,7 @@
 				</h:column>
 				<h:column>
 					<h:commandButton action="#{consultaDisponibilidadBean.consultar}" value="Ver disponibilidad">
-						<f:setPropertyActionListener target="#{consultaDisponibilidadBean.nombre}" value="#{hotel.nombre}" />
+						<f:setPropertyActionListener target="#{consultaDisponibilidadBean.hotel}" value="#{hotel}" />
 					</h:commandButton>
 				</h:column>
 			</h:dataTable>
