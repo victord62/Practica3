@@ -1,10 +1,11 @@
 package uchoteles.web;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.ejb.EJB;
-import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import lombok.Getter;
@@ -13,9 +14,11 @@ import uchoteles.common.domain.Hotel;
 import uchoteles.common.interfaces.IConsultaHoteles;
 
 @Named
-@RequestScoped
+@SessionScoped
 @Getter @Setter
-public class ConsultaHotelesBean {
+public class ConsultaHotelesBean implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
 	
 	@EJB
 	private IConsultaHoteles hotelesNegocio;
