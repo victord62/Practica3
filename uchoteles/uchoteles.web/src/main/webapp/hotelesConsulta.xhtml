@@ -2,7 +2,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" 
 	xmlns:f="http://xmlns.jcp.org/jsf/core"
-	xmlns:h="http://xmlns.jcp.org/jsf/html">
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
 	
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -11,6 +12,15 @@
 	<h:body>
 		<h1>Lista de hoteles</h1>
 		<h:form>
+			<h:outputLabel value="Fecha de entrada:" />
+			<h:inputText value="#{consultaDisponibilidadBean.fechaEntrada}" required="true" pt:required="required" pt:type="date">
+				<f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+			</h:inputText>
+			<h:outputLabel value="Fecha de salida:" />
+			<h:inputText value="#{consultaDisponibilidadBean.fechaSalida}" required="true" pt:required="required" pt:type="date">
+				<f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+			</h:inputText>
+			<br /><br />
 			<h:dataTable value="#{consultaHotelesBean.hoteles}" var="hotel" border="1">
 				<h:column>
 					<f:facet name="header">Hotel</f:facet>
@@ -25,7 +35,9 @@
 					<h:outputText value="#{hotel.direccion}" />
 				</h:column>
 				<h:column>
-					<h:commandButton value="Ver disponibilidad" />
+					<h:commandButton action="#{consultaDisponibilidadBean.consultar}" value="Ver disponibilidad">
+						<f:setPropertyActionListener target="#{consultaDisponibilidadBean.nombre}" value="#{hotel.nombre}" />
+					</h:commandButton>
 				</h:column>
 			</h:dataTable>
 		</h:form>
