@@ -5,6 +5,11 @@
 	id="WebApp_ID" version="5.0">
   <display-name>UCHoteles</display-name>
   
+  <context-param>
+    <param-name>jakarta.faces.PROJECT_STAGE</param-name>
+    <param-value>Development</param-value>
+  </context-param>
+  
   <welcome-file-list>
     <welcome-file>inicio.xhtml</welcome-file>
   </welcome-file-list>
