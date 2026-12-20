@@ -1,5 +1,7 @@
 package uchoteles.business;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,10 +10,17 @@ import jakarta.ejb.EJB;
 import jakarta.ejb.Singleton;
 import jakarta.ejb.Startup;
 import uchoteles.common.domain.Categoria;
+import uchoteles.common.domain.DatosCliente;
+import uchoteles.common.domain.DatosPago;
 import uchoteles.common.domain.Habitacion;
 import uchoteles.common.domain.Hotel;
+import uchoteles.common.domain.ProveedorTarjeta;
+import uchoteles.common.domain.Reserva;
+import uchoteles.common.domain.ReservaHabitacion;
 import uchoteles.common.domain.TipoHabitacion;
+import uchoteles.common.domain.TipoTarjeta;
 import uchoteles.common.interfaces.IHotelesDAO;
+import uchoteles.common.interfaces.IReservasDAO;
 
 @Singleton
 @Startup
@@ -21,6 +30,9 @@ public class GestionDatos {
 	
 	@EJB
 	private IHotelesDAO hotelesDAO;
+	
+	@EJB
+	private IReservasDAO reservasDAO;
 	
 	@PostConstruct
 	public void inicializar() {
@@ -220,5 +232,64 @@ public class GestionDatos {
 		hotel6.setReservas(null);
 		hotel6.setHabitaciones(habitacionesHotel6);
 		hotelesDAO.crearHotel(hotel6);
+		
+		Habitacion habitacion17 = new Habitacion();
+		habitacion17.setIdHabitacion(17);
+		habitacion17.setPrecioPorNoche(1250.0);
+		habitacion17.setExistentes(1);
+		habitacion17.setTipo(TipoHabitacion.SUITE);
+		
+		List<Habitacion> habitacionesHotel7 = new ArrayList<Habitacion>();
+		habitacionesHotel7.add(habitacion17);
+		
+		Hotel hotel7 = new Hotel();
+		hotel7.setIdHotel(7);
+		hotel7.setNombre("Hotel Caserío Aldeallana");
+		hotel7.setDireccion("Carretera Nacional 110 Km. 210,5");
+		hotel7.setLocalidad("Valdeprados");
+		hotel7.setCategoria(Categoria.STARS_3);
+		hotel7.setReservas(null);
+		hotel7.setHabitaciones(habitacionesHotel7);
+		hotelesDAO.crearHotel(hotel7);
+		
+		DatosCliente cliente1 = new DatosCliente();
+		cliente1.setDni("12345678D");
+		cliente1.setNombre("Marta");
+		cliente1.setPrimerApellido("Arroyo");
+		cliente1.setSegundoApellido("Garcia");
+		cliente1.setEmail("mar@telefonica.net");
+		
+		DatosPago tarjeta1 = new DatosPago();
+		tarjeta1.setNumTarjeta("91722");
+		tarjeta1.setCvc("930");
+		tarjeta1.setMesCaducidad(7);
+		tarjeta1.setAnhoCaducidad(2030);
+		tarjeta1.setTipo(TipoTarjeta.DEBITO);
+		tarjeta1.setProveedor(ProveedorTarjeta.MASTERCARD);
+		
+		LocalDateTime fechaRealizacion = LocalDateTime.parse("2026-10-26T11:55");
+		LocalDate fechaEntrada = LocalDate.parse("2026-12-18");
+		LocalDate fechaSalida = LocalDate.parse("2027-03-12");
+		ReservaHabitacion reservaHabitacion1 = new ReservaHabitacion();
+		reservaHabitacion1.setHabitacion(habitacion17);
+		reservaHabitacion1.setNumHabitaciones(1);
+		reservaHabitacion1.setPrecioPorHabitacion(1250.0);
+		List<ReservaHabitacion> reservasHabitaciones1 = new ArrayList<ReservaHabitacion>();
+		reservasHabitaciones1.add(reservaHabitacion1);
+		
+		Reserva reserva1 = new Reserva();
+		reserva1.setIdReserva(4);
+		reserva1.setFechaRealizacion(fechaRealizacion);
+		reserva1.setFechaEntrada(fechaEntrada);
+		reserva1.setFechaSalida(fechaSalida);
+		reserva1.setReservasHabitacion(reservasHabitaciones1);
+		reserva1.setDatosCliente(cliente1);
+		reserva1.setDatosPago(tarjeta1);
+		reservasDAO.crearReserva(reserva1);
+		
+		List<Reserva> reservas1 = new ArrayList<Reserva>();
+		reservas1.add(reserva1);
+		hotel7.setReservas(reservas1);
+		hotelesDAO.modificarHotel(hotel7);
 	}
 }
