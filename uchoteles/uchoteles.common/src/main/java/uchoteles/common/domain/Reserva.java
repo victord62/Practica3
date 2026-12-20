@@ -11,6 +11,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -39,6 +40,7 @@ public class Reserva {
 	private DatosPago datosPago;
 	
 	@OneToMany(cascade = CascadeType.PERSIST)
+	@NotEmpty
 	private List<ReservaHabitacion> reservasHabitacion;
 	
 	public double getImporte() {
