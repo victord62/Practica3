@@ -4,11 +4,13 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
-import jakarta.persistence.Transient;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -30,13 +32,13 @@ public class Reserva {
 	@Column(nullable = false)
 	private LocalDate fechaSalida;
 	
-	@Transient
+	@ManyToOne(cascade = CascadeType.PERSIST)
 	private DatosCliente datosCliente;
 	
-	@Transient
+	@ManyToOne(cascade = CascadeType.PERSIST)
 	private DatosPago datosPago;
 	
-	@Transient
+	@OneToMany(cascade = CascadeType.PERSIST)
 	private List<ReservaHabitacion> reservasHabitacion;
 	
 	public double getImporte() {

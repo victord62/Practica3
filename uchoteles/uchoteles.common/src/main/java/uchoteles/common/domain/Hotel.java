@@ -10,7 +10,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.Transient;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -36,7 +35,8 @@ public class Hotel {
 	@Column(nullable = false)
 	private Categoria categoria;
 	
-	@Transient
+	@OneToMany(cascade = CascadeType.PERSIST)
+	@JoinColumn(name = "HOTEL_FK")
 	private List<Reserva> reservas;
 	
 	@OneToMany(cascade = CascadeType.PERSIST)
