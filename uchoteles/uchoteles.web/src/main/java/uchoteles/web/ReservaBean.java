@@ -52,6 +52,12 @@ public class ReservaBean implements Serializable {
 	private int idReserva;
 	
 	public String realizarReserva() {
+		if (habitacion.getExistentes() == 0) {
+			String mensaje = "No hay disponibilidad suficiente para la habitacion seleccionada.";
+			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
+			return "error.xhtml";
+		}
+		
 		ReservaHabitacion reservaHabitacion = new ReservaHabitacion();
 		reservaHabitacion.setNumHabitaciones(1);
 		reservaHabitacion.setPrecioPorHabitacion(habitacion.getPrecioPorNoche());

@@ -53,6 +53,23 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			throw new InvalidDataException();
 		}
 		
+		List<Habitacion> disponibilidad = consultarDisponibilidadHabitaciones(fechaSalida, fechaSalida, hotelActual);
+		Map<TipoHabitacion, Habitacion> disponibilidadRef = new HashMap<>();
+		
+		for (int i = 0; i < disponibilidad.size(); i++) {
+			disponibilidadRef.put(disponibilidad.get(i).getTipo(), disponibilidad.get(i));
+		}
+		
+		for (ReservaHabitacion habitacion : habitaciones) {
+			int necesarias = habitacion.getNumHabitaciones();
+			Habitacion habitacionDisponible = disponibilidadRef.get(habitacion.getHabitacion().getTipo());
+			int disponibles = habitacionDisponible.getExistentes();
+			
+			if (necesarias > disponibles) {
+				throw new InvalidOperationException();
+			}
+		}
+		
 		Reserva reserva = new Reserva();
 		reserva.setFechaRealizacion(LocalDateTime.now());
 		reserva.setFechaEntrada(fechaEntrada);
@@ -279,15 +296,24 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 		
 		List<Reserva> reservas = hotelActual.getReservas();
 		List<Habitacion> habitaciones = hotelActual.getHabitaciones();
-		Map<TipoHabitacion, Integer> habitacionesRef = new HashMap<>();
 		
 		if ((reservas == null) || (reservas.size() == 0)) {
 			return habitaciones;
 		}
 		
-		// optimizacion de algoritmo
+		Map<TipoHabitacion, Integer> habitacionesRef = new HashMap<>();
+		List<Habitacion> habitacionesCopia = new ArrayList<Habitacion>();
+		
+		// doble optimizacion de algoritmo
 		for (int i = 0; i < habitaciones.size(); i++) {
 			habitacionesRef.put(habitaciones.get(i).getTipo(), i);
+			Habitacion habitacion = habitaciones.get(i);
+			Habitacion habitacionCopia = new Habitacion();
+			habitacionCopia.setIdHabitacion(habitacion.getIdHabitacion());
+			habitacionCopia.setPrecioPorNoche(habitacion.getPrecioPorNoche());
+			habitacionCopia.setExistentes(habitacion.getExistentes());
+			habitacionCopia.setTipo(habitacion.getTipo());
+			habitacionesCopia.add(habitacionCopia);
 		}
 		
 		for (Reserva reserva : reservas) {
@@ -300,13 +326,13 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 				for (ReservaHabitacion reservaHabitacion: reservaHabitaciones) {
 					TipoHabitacion reservaHabitacionTipo = reservaHabitacion.getHabitacion().getTipo();
 					int habitacionRef = habitacionesRef.get(reservaHabitacionTipo);
-					int existentes = habitaciones.get(habitacionRef).getExistentes();
+					int existentes = habitacionesCopia.get(habitacionRef).getExistentes();
 					existentes = existentes - reservaHabitacion.getNumHabitaciones();
-					habitaciones.get(habitacionRef).setExistentes(existentes);
+					habitacionesCopia.get(habitacionRef).setExistentes(existentes);
 				}
 			}
 		}
 		
-		return habitaciones;
+		return habitacionesCopia;
 	}
 }
