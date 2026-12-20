@@ -29,7 +29,15 @@
 					<h:outputText value="#{habitacion.precioPorNoche}" />
 				</h:column>
 				<h:column>
-					<h:commandButton value="Reservar" />
+					<h:commandButton action="#{reservaBean.realizarReserva}" value="Reservar">
+						<f:setPropertyActionListener target="#{reservaBean.fechaEntrada}" 
+								value="#{consultaDisponibilidadBean.fechaEntrada}" />
+						<f:setPropertyActionListener target="#{reservaBean.fechaSalida}" 
+								value="#{consultaDisponibilidadBean.fechaSalida}" />
+						<f:setPropertyActionListener target="#{reservaBean.hotel}" 
+								value="#{consultaDisponibilidadBean.hotel}" />
+						<f:setPropertyActionListener target="#{reservaBean.habitacion}" value="#{habitacion}" />
+					</h:commandButton>
 				</h:column>
 			</h:dataTable>
 		</h:form>

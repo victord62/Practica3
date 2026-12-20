@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.ejb.EJB;
-import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import lombok.Getter;
@@ -15,7 +15,7 @@ import uchoteles.common.domain.Hotel;
 import uchoteles.common.interfaces.IGestionReservasUsuario;
 
 @Named
-@RequestScoped
+@SessionScoped
 @Getter @Setter
 public class ConsultaDisponibilidadBean implements Serializable {
 	
@@ -30,14 +30,14 @@ public class ConsultaDisponibilidadBean implements Serializable {
 	private List<Habitacion> habitaciones;
 	
 	public String consultar() {
-		if ((fechaEntrada == null) || (fechaSalida == null) || (hotel == null)) {
-			String mensaje = "Alguno de los valores de entrada no son válidos.";
+		if (fechaEntrada.isAfter(fechaSalida) || fechaEntrada.isEqual(fechaSalida)) {
+			String mensaje = "La fecha de entrada es igual o posterior a la fecha de salida.";
 			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
 			return "error.xhtml";
 		}
 		
-		if (fechaEntrada.isAfter(fechaSalida) || fechaEntrada.isEqual(fechaSalida)) {
-			String mensaje = "La fecha de entrada es igual o posterior a la fecha de salida.";
+		if (fechaEntrada.isBefore(LocalDate.now())) {
+			String mensaje = "La fecha de entrada se encuentra en el pasado.";
 			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
 			return "error.xhtml";
 		}
