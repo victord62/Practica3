@@ -3,6 +3,7 @@ package uchoteles.business;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +41,10 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			throw new InvalidDataException();
 		}
 		
+		if (fechaEntrada.isBefore(LocalDate.now())) {
+			throw new InvalidDataException();
+		}
+		
 		if ((habitaciones == null) || (habitaciones.size() == 0)) {
 			throw new IllegalArgumentException();
 		}
@@ -54,12 +59,18 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 		}
 		
 		Reserva reserva = new Reserva();
+		reserva.setFechaRealizacion(LocalDateTime.now());
 		reserva.setFechaEntrada(fechaEntrada);
 		reserva.setFechaSalida(fechaSalida);
 		reserva.setReservasHabitacion(habitaciones);
 		Reserva resultado = reservasDAO.crearReserva(reserva);
 		
 		List<Reserva> reservasHotel = hotelActual.getReservas();
+		
+		if (reservasHotel == null) {
+			reservasHotel = new ArrayList<Reserva>();
+		}
+		
 		reservasHotel.add(reserva);
 		hotelActual.setReservas(reservasHotel);
 		hotelesDAO.modificarHotel(hotelActual);
