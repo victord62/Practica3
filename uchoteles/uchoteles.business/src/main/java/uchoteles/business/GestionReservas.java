@@ -135,10 +135,35 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 				boolean fechaRealizacion = (reservaHotel.getFechaRealizacion() == r.getFechaRealizacion());
 				boolean fechaEntrada = (reservaHotel.getFechaEntrada() == r.getFechaEntrada());
 				boolean fechaSalida = (reservaHotel.getFechaSalida() == r.getFechaSalida());
-				boolean habitaciones = (reservaHotel.getReservasHabitacion().equals(r.getReservasHabitacion()));
 				
-				// se han modificado parametros de la reserva previamente establecidos
-				if (!fechaRealizacion || !fechaEntrada || !fechaSalida || !habitaciones) {
+				// se han modificado las fechas de la reserva previamente establecidas
+				if (!fechaRealizacion || !fechaEntrada || !fechaSalida) {
+					throw new InvalidDataException();
+				}
+				
+				List<ReservaHabitacion> habitacionesA = reservaHotel.getReservasHabitacion();
+				List<ReservaHabitacion> habitacionesB = r.getReservasHabitacion();
+				
+				// se ha modificado la lista de las habitaciones reservadas previamente establecida
+				if (habitacionesA.size() == habitacionesB.size()) {
+					for (int i = 0; i < habitacionesA.size(); i++) {
+						ReservaHabitacion habitacionA = habitacionesA.get(i);
+						ReservaHabitacion habitacionB = habitacionesB.get(i);
+						
+						boolean idReservaHabitacion = (habitacionA.getIdReservaHabitacion() 
+								== habitacionB.getIdReservaHabitacion());
+						boolean numHabitaciones = (habitacionA.getNumHabitaciones() 
+								== habitacionB.getNumHabitaciones());
+						boolean precioPorHabitacion = (habitacionA.getPrecioPorHabitacion() 
+								== habitacionB.getPrecioPorHabitacion());
+						boolean idHabitacion = (habitacionA.getHabitacion().getIdHabitacion() 
+								== habitacionB.getHabitacion().getIdHabitacion());
+						
+						if (!idReservaHabitacion || !numHabitaciones || !precioPorHabitacion || !idHabitacion) {
+							throw new InvalidDataException();
+						}
+					}
+				} else {
 					throw new InvalidDataException();
 				}
 			}
