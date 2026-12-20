@@ -1,9 +1,12 @@
 package uchoteles.dao;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import uchoteles.common.domain.Reserva;
 import uchoteles.common.interfaces.IReservasDAO;
@@ -16,37 +19,66 @@ public class ReservasDAO implements IReservasDAO {
 	
 	@Override
 	public List<Reserva> reservas() {
-		// TODO Auto-generated method stub
-		return null;
+		String jpql = "SELECT r FROM Reserva r";
+		return em.createQuery(jpql, Reserva.class)
+				.getResultList();
 	}
 	
 	@Override
 	public Reserva reserva(int idReserva) {
-		// TODO Auto-generated method stub
-		return null;
+		return em.find(Reserva.class, idReserva);
 	}
 	
 	@Override
 	public Reserva crearReserva(Reserva r) {
-		// TODO Auto-generated method stub
-		return null;
+		em.persist(r);
+		return r;
 	}
 	
 	@Override
 	public Reserva modificarReserva(Reserva r) {
-		// TODO Auto-generated method stub
-		return null;
+		Reserva reservaActual = em.find(Reserva.class, r.getIdReserva());
+		
+		if (reservaActual == null) {
+			throw new EntityNotFoundException();
+		} else {
+			reservaActual.setFechaRealizacion(r.getFechaRealizacion());
+			reservaActual.setFechaEntrada(r.getFechaEntrada());
+			reservaActual.setFechaSalida(r.getFechaSalida());
+			reservaActual.setDatosCliente(r.getDatosCliente());
+			reservaActual.setDatosPago(r.getDatosPago());
+			reservaActual.setReservasHabitacion(r.getReservasHabitacion());
+		}
+		
+		return reservaActual;
 	}
 	
 	@Override
 	public Reserva eliminarReserva(Reserva r) {
-		// TODO Auto-generated method stub
-		return null;
+		Reserva reservaActual = em.find(Reserva.class, r.getIdReserva());
+		
+		if (reservaActual == null) {
+			throw new EntityNotFoundException();
+		} else {
+			em.remove(reservaActual);
+		}
+		
+		return reservaActual;
 	}
 	
 	@Override
 	public List<Reserva> reservasPorHotel(int idHotel) {
-		// TODO Auto-generated method stub
-		return null;
+		List<Reserva> reservasActuales;
+		
+		try {
+			String jpql = "SELECT r FROM Reserva r WHERE r.HOTEL_FK = :idHotel";
+			reservasActuales = em.createQuery(jpql, Reserva.class)
+					.setParameter("idHotel", idHotel)
+					.getResultList();
+		} catch (NoResultException e) { 
+			reservasActuales = new ArrayList<Reserva>();
+		}
+		
+		return reservasActuales;
 	}
 }
