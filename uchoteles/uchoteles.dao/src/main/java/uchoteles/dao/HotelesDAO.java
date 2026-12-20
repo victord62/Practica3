@@ -50,6 +50,7 @@ public class HotelesDAO implements IHotelesDAO {
 			hotelActual.setHabitaciones(h.getHabitaciones());
 		}
 		
+		em.merge(hotelActual);
 		return hotelActual;
 	}
 	

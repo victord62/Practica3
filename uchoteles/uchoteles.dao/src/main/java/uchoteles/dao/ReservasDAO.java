@@ -50,6 +50,7 @@ public class ReservasDAO implements IReservasDAO {
 			reservaActual.setReservasHabitacion(r.getReservasHabitacion());
 		}
 		
+		em.merge(reservaActual);
 		return reservaActual;
 	}
 	
