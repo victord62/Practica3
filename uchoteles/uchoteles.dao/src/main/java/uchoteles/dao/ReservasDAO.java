@@ -8,6 +8,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.PersistenceException;
+import jakarta.validation.ConstraintViolationException;
 import uchoteles.common.domain.Reserva;
 import uchoteles.common.interfaces.IReservasDAO;
 
@@ -16,6 +18,13 @@ public class ReservasDAO implements IReservasDAO {
 	
 	@PersistenceContext(unitName="uchotelesPU")
 	private EntityManager em;
+	
+	public ReservasDAO() {}
+	
+	public ReservasDAO(EntityManager em) {
+		super();
+		this.em = em;
+	}
 	
 	@Override
 	public List<Reserva> reservas() {
@@ -31,7 +40,39 @@ public class ReservasDAO implements IReservasDAO {
 	
 	@Override
 	public Reserva crearReserva(Reserva r) {
-		em.persist(r);
+		System.out.println("ReservasDAO-LOG ID: " + r.getIdReserva());
+		System.out.println("ReservasDAO-LOG S1");
+		
+		try {
+			System.out.println("ReservasDAO-LOG S2");
+			em.persist(r);
+			System.out.println("ReservasDAO-LOG S3");
+			//em.flush();
+			System.out.println("ReservasDAO-LOG S4");
+			
+		} catch (PersistenceException e) {
+			System.out.println("DAO PersistenceException");
+			
+		} catch (NullPointerException e) {
+			System.out.println("DAO NullPointerException");
+			
+		} catch (IllegalArgumentException e) {
+			System.out.println("DAO IllegalArgumentException");
+			
+		} catch (ConstraintViolationException e) {
+			System.out.println("DAO ConstraintViolationException");
+			
+		} catch (RuntimeException e) {
+			System.out.println("DAO UnknownException");
+			e.printStackTrace();
+			
+		} catch (Exception e) {
+			System.out.println("DAO AnyException");
+			e.printStackTrace();
+		}
+		
+		System.out.println("ReservasDAO-LOG S5");
+		System.out.println("ReservasDAO-LOG ID: " + r.getIdReserva());
 		return r;
 	}
 	

@@ -17,7 +17,7 @@ import uchoteles.common.interfaces.IHotelesDAO;
 @Startup
 public class GestionDatos {
 	
-	public static final boolean DATOS_EJEMPLO = true;
+	public static final boolean DATOS_EJEMPLO = false;
 	
 	@EJB
 	private IHotelesDAO hotelesDAO;
