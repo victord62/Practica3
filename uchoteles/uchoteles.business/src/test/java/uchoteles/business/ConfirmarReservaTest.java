@@ -12,6 +12,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import java.lang.reflect.Field;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -117,9 +118,22 @@ public class ConfirmarReservaTest {
 	 */
 	@BeforeEach
 	public void initTest() {
+		sut = new GestionReservas();
 		mockReservasDAO = mock(IReservasDAO.class);
 		mockHotelesDAO = mock(IHotelesDAO.class);
-		sut = new GestionReservas(mockReservasDAO, mockHotelesDAO);
+		
+		try {
+			Field campoReservasDAO = GestionReservas.class.getDeclaredField("reservasDAO");
+			campoReservasDAO.setAccessible(true);
+			campoReservasDAO.set(sut, mockReservasDAO);
+			
+			Field campoHotelesDAO = GestionReservas.class.getDeclaredField("hotelesDAO");
+			campoHotelesDAO.setAccessible(true);
+			campoHotelesDAO.set(sut, mockHotelesDAO);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 		
 		LocalDateTime fechaTest = LocalDateTime.parse("2026-10-26T12:00");
 		mockFecha = Mockito.mockStatic(LocalDateTime.class, Mockito.CALLS_REAL_METHODS);

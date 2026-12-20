@@ -25,11 +25,6 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 	@EJB
 	private IHotelesDAO hotelesDAO;
 	
-	public GestionReservas(IReservasDAO reservasDAO, IHotelesDAO hotelesDAO) {
-		this.reservasDAO = reservasDAO;
-		this.hotelesDAO = hotelesDAO;
-	}
-	
 	@Override
 	public Reserva crearReserva(LocalDate fechaEntrada, LocalDate fechaSalida, 
 			List<ReservaHabitacion> habitaciones, Hotel hotel) {
