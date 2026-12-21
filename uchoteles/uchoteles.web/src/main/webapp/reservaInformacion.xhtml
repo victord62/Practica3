@@ -27,11 +27,11 @@
 			<h:outputText value="#{consultaReservaBean.reserva.fechaSalida}">
 				<f:convertDateTime pattern="dd/MM/yyyy" type="localDate" />
 			</h:outputText>
-			<h:outputText value="."/><br />
+			<h:outputText value="."/><br /><br />
 			<h:outputText value="Realizada por #{consultaReservaBean.reserva.datosCliente.nombre} "/>
 			<h:outputText value="#{consultaReservaBean.apellidos}, con DNI "/>
-			<h:outputText value="#{consultaReservaBean.reserva.datosCliente.dni}. "/><br />
-			<h:outputText value="Registrada al correo electrónico #{consultaReservaBean.reserva.datosCliente.email}."/><br />
+			<h:outputText value="#{consultaReservaBean.reserva.datosCliente.dni} "/>
+			<h:outputText value="y correo #{consultaReservaBean.reserva.datosCliente.email}."/><br />
 			<h:outputText value="Pagada con una tarjeta de #{consultaReservaBean.reserva.datosPago.tipo.nombre} "/>
 			<h:outputText value="#{consultaReservaBean.reserva.datosPago.proveedor.nombre}, "/>
 			<h:outputText value="con fecha de caducidad "/>
