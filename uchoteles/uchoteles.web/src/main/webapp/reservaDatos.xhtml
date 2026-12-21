@@ -14,54 +14,57 @@
 	</head>
 	<h:body>
 		<h1>Completar reserva</h1>
+		<p>Aquellos campos con un asterisco son <b><i>obligatorios</i></b>.</p>
 		<h:form>
-			<h2>Datos personales:</h2>
-			<p>Aquellos campos con un asterisco son <b><i>obligatorios</i></b>.</p>
-			<h:outputLabel value="DNI*:" />
-			<h:inputText value="#{reservaBean.dni}" required="true" pt:required="required" 
-					pt:maxlength="9" pt:minlength="9" pt:pattern="[0-9]{8}[A-Z]{1}" pt:placeholder="12345678A"/><br />
-			<h:outputLabel value="Nombre*:" />
-			<h:inputText value="#{reservaBean.nombre}" required="true" pt:required="required" 
-					pt:maxlength="128" pt:pattern="[A-Za-zÀ-ÖØ-öø-ÿ ]+" pt:placeholder="Pepito"/><br />
-			<h:outputLabel value="Primer Apellido*:" />
-			<h:inputText value="#{reservaBean.primerApellido}" required="true" pt:required="required" 
-					pt:maxlength="128" pt:pattern="[A-Za-zÀ-ÖØ-öø-ÿ ]+" pt:placeholder="Pérez"/><br />
-			<h:outputLabel value="Segundo Apellido:" />
-			<h:inputText value="#{reservaBean.segundoApellido}" required="false" 
-					pt:maxlength="128" pt:pattern="[A-Za-zÀ-ÖØ-öø-ÿ ]+" pt:placeholder="de los Palotes"/><br />
-			<h:outputLabel value="Dirección de correo electrónico*:" />
-			<h:inputText value="#{reservaBean.email}" required="true" pt:required="required" 
-					pt:maxlength="255" pt:type="email" pt:pattern=".+@.+\.[A-Za-z]{2,}" pt:placeholder="pepito@ejemplo.net"/><br />
-			<h2>Datos bancarios:</h2>
-			<h:outputLabel value="Número de la tarjeta*:" />
-			<h:inputText value="#{reservaBean.numTarjeta}" required="true" pt:required="required" 
-					pt:maxlength="19" pt:minlength="8" pt:pattern="[0-9]+" pt:placeholder="1234567890" /><br />
-			<h:outputLabel value="Código CVC*:" />
-			<h:inputText value="#{reservaBean.cvc}" required="true" pt:required="required" 
-					pt:maxlength="4" pt:minlength="3" pt:pattern="[0-9]+" pt:placeholder="123"/><br />
-			<h:outputLabel value="Mes de caducidad*:" />
-			<h:inputText value="#{reservaBean.mesCaducidad}" required="true" pt:required="required" 
-					pt:maxlength="2" pt:type="number" pt:min="0" pt:max="12" pt:step="1" pt:pattern="[0-9]+" pt:placeholder="12"/><br />
-			<h:outputLabel value="Año de caducidad:*" />
-			<h:inputText value="#{reservaBean.anhoCaducidad}" required="true" pt:required="required" 
-					pt:maxlength="4" pt:minlength="4" pt:type="number" pt:min="#{reservaBean.anhoActual}" pt:step="1" 
-					pt:pattern="[0-9]+" pt:placeholder="2077"/><br />
-			<h:outputLabel value="Tipo de tarjeta*:" />
-			<h:selectOneRadio value="#{reservaBean.tipo}" required="true" pt:required="required">
-				<f:selectItems value="#{reservaBean.tipoEnum}" var="tipo" 
-						itemValue="#{tipo}" itemLabel="#{tipo.nombre}" />
-			</h:selectOneRadio>
-			<h:outputLabel value="Proveedor de la tarjeta*:" />
-			<h:selectOneRadio value="#{reservaBean.proveedor}" required="true" pt:required="required">
-				<f:selectItems value="#{reservaBean.proveedorEnum}" var="proveedor" 
-						itemValue="#{proveedor}" itemLabel="#{proveedor.nombre}" />
-			</h:selectOneRadio>
+			<div id="columna1">
+				<h2>Datos bancarios:</h2>
+				<h:outputLabel value="Número de la tarjeta*:" />
+				<h:inputText value="#{reservaBean.numTarjeta}" required="true" pt:required="required" 
+						pt:maxlength="19" pt:minlength="8" pt:pattern="[0-9]+" pt:placeholder="1234567890" /><br />
+				<h:outputLabel value="Código CVC*:" />
+				<h:inputText value="#{reservaBean.cvc}" required="true" pt:required="required" 
+						pt:maxlength="4" pt:minlength="3" pt:pattern="[0-9]+" pt:placeholder="123"/><br />
+				<h:outputLabel value="Mes de caducidad*:" />
+				<h:inputText value="#{reservaBean.mesCaducidad}" required="true" pt:required="required" 
+						pt:maxlength="2" pt:type="number" pt:min="0" pt:max="12" pt:step="1" pt:pattern="[0-9]+" pt:placeholder="12"/><br />
+				<h:outputLabel value="Año de caducidad:*" />
+				<h:inputText value="#{reservaBean.anhoCaducidad}" required="true" pt:required="required" 
+						pt:maxlength="4" pt:minlength="4" pt:type="number" pt:min="#{reservaBean.anhoActual}" pt:step="1" 
+						pt:pattern="[0-9]+" pt:placeholder="2077"/><br />
+				<h:outputLabel value="Tipo de tarjeta*:" />
+				<h:selectOneRadio value="#{reservaBean.tipo}" required="true" pt:required="required">
+					<f:selectItems value="#{reservaBean.tipoEnum}" var="tipo" 
+							itemValue="#{tipo}" itemLabel="#{tipo.nombre}" />
+				</h:selectOneRadio>
+			</div>
+			<div id="columna2">
+				<h2>Datos personales:</h2>
+				<h:outputLabel value="DNI*:" />
+				<h:inputText value="#{reservaBean.dni}" required="true" pt:required="required" 
+						pt:maxlength="9" pt:minlength="9" pt:pattern="[0-9]{8}[A-Z]{1}" pt:placeholder="12345678A"/><br />
+				<h:outputLabel value="Nombre*:" />
+				<h:inputText value="#{reservaBean.nombre}" required="true" pt:required="required" 
+						pt:maxlength="128" pt:pattern="[A-Za-zÀ-ÖØ-öø-ÿ ]+" pt:placeholder="Pepito"/><br />
+				<h:outputLabel value="Primer Apellido*:" />
+				<h:inputText value="#{reservaBean.primerApellido}" required="true" pt:required="required" 
+						pt:maxlength="128" pt:pattern="[A-Za-zÀ-ÖØ-öø-ÿ ]+" pt:placeholder="Pérez"/><br />
+				<h:outputLabel value="Segundo Apellido:" />
+				<h:inputText value="#{reservaBean.segundoApellido}" required="false" 
+						pt:maxlength="128" pt:pattern="[A-Za-zÀ-ÖØ-öø-ÿ ]+" pt:placeholder="de los Palotes"/><br />
+				<h:outputLabel value="Dirección de correo electrónico*:" />
+				<h:inputText value="#{reservaBean.email}" required="true" pt:required="required" 
+						pt:maxlength="255" pt:type="email" pt:pattern=".+@.+\.[A-Za-z]{2,}" pt:placeholder="pepito@ejemplo.net"/><br />
+			</div>
+			<div id="final">
+				<h:outputLabel value="Proveedor de la tarjeta*:" />
+				<h:selectOneRadio value="#{reservaBean.proveedor}" required="true" pt:required="required">
+					<f:selectItems value="#{reservaBean.proveedorEnum}" var="proveedor" 
+							itemValue="#{proveedor}" itemLabel="#{proveedor.nombre}" />
+				</h:selectOneRadio>
+			</div>
 			<br />
 			<h:commandButton action="#{reservaBean.confirmarReserva}" value="Confirmar reserva" />
-		</h:form>
-		<br />
-		<h:form>
-			<h:button value="Ir a la página de inicio" outcome="reservaPendiente.xhtml" />
+			<h:button value="Ir a la página de inicio" outcome="reservaPendiente.xhtml" /><br />
 		</h:form>
 	</h:body>
 </html>
