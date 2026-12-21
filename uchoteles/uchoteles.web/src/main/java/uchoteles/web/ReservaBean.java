@@ -86,7 +86,7 @@ public class ReservaBean implements Serializable {
 			idReserva = reserva.getIdReserva();
 			
 		} catch (Exception e) {
-			String mensaje = "Sucedió un error inesperado al intentar realizar la consulta.";
+			String mensaje = "Sucedió un error inesperado al intentar registrar la reserva.";
 			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
 			return "error.xhtml";
 		}
