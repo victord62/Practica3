@@ -53,7 +53,7 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			throw new InvalidDataException();
 		}
 		
-		List<Habitacion> disponibilidad = consultarDisponibilidadHabitaciones(fechaSalida, fechaSalida, hotelActual);
+		List<Habitacion> disponibilidad = consultarDisponibilidadHabitaciones(fechaEntrada, fechaSalida, hotelActual);
 		Map<TipoHabitacion, Habitacion> disponibilidadRef = new HashMap<>();
 		
 		for (int i = 0; i < disponibilidad.size(); i++) {
