@@ -30,13 +30,13 @@
 				</h:column>
 				<h:column>
 					<h:commandButton action="#{reservaBean.realizarReserva}" value="Reservar" disabled="#{habitacion.existentes == 0}">
-						<f:setPropertyActionListener target="#{reservaBean.fechaEntrada}" 
+						<f:setPropertyActionListener target="#{reservaBean.fechaEntradaIn}" 
 								value="#{consultaDisponibilidadBean.fechaEntrada}" />
-						<f:setPropertyActionListener target="#{reservaBean.fechaSalida}" 
+						<f:setPropertyActionListener target="#{reservaBean.fechaSalidaIn}" 
 								value="#{consultaDisponibilidadBean.fechaSalida}" />
-						<f:setPropertyActionListener target="#{reservaBean.hotel}" 
+						<f:setPropertyActionListener target="#{reservaBean.hotelIn}" 
 								value="#{consultaDisponibilidadBean.hotel}" />
-						<f:setPropertyActionListener target="#{reservaBean.habitacion}" value="#{habitacion}" />
+						<f:setPropertyActionListener target="#{reservaBean.habitacionIn}" value="#{habitacion}" />
 					</h:commandButton>
 				</h:column>
 			</h:dataTable>

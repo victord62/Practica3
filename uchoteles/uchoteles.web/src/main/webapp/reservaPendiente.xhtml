@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:h="http://xmlns.jcp.org/jsf/html">
+	
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<title>UCHoteles</title>
+	</head>
+	<h:body>
+		<h1>Reserva pendiente</h1>
+		<h:form>
+			<h:outputText value="Usted tiene la siguiente reserva en proceso:"/><br />
+			<h:outputText value="Habitación tipo #{reservaBean.habitacion.tipo.nombre} en "/>
+			<h:outputText value="#{reservaBean.hotel.nombre}: "/>
+			<h:outputText value="Desde el #{reservaBean.fechaEntrada} "/>
+			<h:outputText value="hasta el #{reservaBean.fechaSalida}. "/><br /><br />
+			<h:outputText value="Usted debe confirmar esta reserva antes de crear una nueva."/><br /><br />
+			<h:button outcome="reservaDatos.xhtml" value="Continuar" />
+			<h:button outcome="inicio.xhtml" value="Ir a la página de inicio" />
+		</h:form>
+	</h:body>
+</html>

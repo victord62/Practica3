@@ -33,6 +33,11 @@ public class ReservaBean implements Serializable {
 	@EJB
 	private IGestionReservasUsuario reservasNegocio;
 	
+	private LocalDate fechaEntradaIn;
+	private LocalDate fechaSalidaIn;
+	private Hotel hotelIn;
+	private Habitacion habitacionIn;
+	
 	private LocalDate fechaEntrada;
 	private LocalDate fechaSalida;
 	private Hotel hotel;
@@ -50,8 +55,18 @@ public class ReservaBean implements Serializable {
 	private ProveedorTarjeta proveedor;
 	private Reserva reserva;
 	private int idReserva;
+	private boolean pendiente;
 	
 	public String realizarReserva() {
+		if (pendiente == true) {
+			return "reservaPendiente.xhtml";
+		} else {
+			fechaEntrada = fechaEntradaIn;
+			fechaSalida = fechaSalidaIn;
+			hotel = hotelIn;
+			habitacion = habitacionIn;
+		}
+		
 		if (habitacion.getExistentes() == 0) {
 			String mensaje = "No hay disponibilidad suficiente para la habitacion seleccionada.";
 			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
@@ -76,6 +91,7 @@ public class ReservaBean implements Serializable {
 			return "error.xhtml";
 		}
 		
+		pendiente = true;
 		return "reservaDatos.xhtml";
 	}
 	
@@ -104,6 +120,7 @@ public class ReservaBean implements Serializable {
 		if (Duration.between(reserva.getFechaRealizacion(), fechaActual).compareTo(Duration.ofSeconds(600)) > 0) {
 			String mensaje = "El plazo para confirmar la reserva ha sido excedido.";
 			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
+			pendiente = false;
 			return "error.xhtml";
 		}
 		
@@ -132,9 +149,11 @@ public class ReservaBean implements Serializable {
 		} catch (Exception e) {
 			String mensaje = "Sucedió un error inesperado al intentar realizar la confirmación.";
 			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("error", mensaje);
+			pendiente = false;
 			return "error.xhtml";
 		}
 		
+		pendiente = false;
 		return "reservaConfirmacion.xhtml";
 	}
 	
