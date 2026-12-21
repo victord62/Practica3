@@ -255,7 +255,7 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 		
 		Reserva reservaActual = reservasDAO.reserva(idReserva);
 		if (reservaActual == null) {
-			throw new InvalidDataException();
+			return null;
 		}
 		
 		if ((reservaActual.getDatosCliente().getDni().equals(dni))) {
