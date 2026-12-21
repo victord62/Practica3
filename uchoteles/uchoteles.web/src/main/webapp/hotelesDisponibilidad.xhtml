@@ -12,8 +12,15 @@
 		<h1>Disponibilidad de habitaciones</h1>
 		<h:form>
 			<h:outputText value="#{consultaDisponibilidadBean.hotel.nombre}: "/>
-			<h:outputText value="Desde el #{consultaDisponibilidadBean.fechaEntrada} "/>
-			<h:outputText value="hasta el #{consultaDisponibilidadBean.fechaSalida}. "/>
+			<h:outputText value="Desde el "/>
+			<h:outputText value="#{consultaDisponibilidadBean.fechaEntrada}">
+				<f:convertDateTime pattern="dd/MM/yyyy" type="localDate" />
+			</h:outputText>
+			<h:outputText value=" hasta el "/>
+			<h:outputText value="#{consultaDisponibilidadBean.fechaSalida}">
+				<f:convertDateTime pattern="dd/MM/yyyy" type="localDate" />
+			</h:outputText>
+			<h:outputText value=". "/>
 			<br /><br />
 			<h:dataTable value="#{consultaDisponibilidadBean.habitaciones}" var="habitacion" border="1">
 				<h:column>
