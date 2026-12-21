@@ -278,7 +278,7 @@ public class GestionDatos {
 		reservasHabitaciones1.add(reservaHabitacion1);
 		
 		Reserva reserva1 = new Reserva();
-		reserva1.setIdReserva(4);
+		reserva1.setIdReserva(1);
 		reserva1.setFechaRealizacion(fechaRealizacion);
 		reserva1.setFechaEntrada(fechaEntrada);
 		reserva1.setFechaSalida(fechaSalida);
