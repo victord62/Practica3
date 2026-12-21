@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+	
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<title>UCHoteles</title>
+	</head>
+	<h:body>
+		<h1>Detalles de reserva</h1>
+		<h:form>
+			<h:outputText value="Completada el "/>
+			<h:outputText value="#{consultaReservaBean.reserva.fechaRealizacion}">
+				<f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
+			</h:outputText>
+			<h:outputText value=", con plazo desde el "/>
+			<h:outputText value="#{consultaReservaBean.reserva.fechaEntrada}">
+				<f:convertDateTime pattern="dd/MM/yyyy" type="localDate" />
+			</h:outputText>
+			<h:outputText value=" hasta el "/>
+			<h:outputText value="#{consultaReservaBean.reserva.fechaSalida}">
+				<f:convertDateTime pattern="dd/MM/yyyy" type="localDate" />
+			</h:outputText>
+			<h:outputText value="."/><br />
+			<h:outputText value="Realizada por #{consultaReservaBean.reserva.datosCliente.nombre} "/>
+			<h:outputText value="#{consultaReservaBean.apellidos}, con DNI "/>
+			<h:outputText value="#{consultaReservaBean.reserva.datosCliente.dni}. "/><br />
+			<h:outputText value="Registrada al correo electrónico #{consultaReservaBean.reserva.datosCliente.email}."/><br />
+			<h:outputText value="Pagada con una tarjeta de #{consultaReservaBean.reserva.datosPago.tipo.nombre} "/>
+			<h:outputText value="#{consultaReservaBean.reserva.datosPago.proveedor.nombre}, "/>
+			<h:outputText value="con fecha de caducidad "/>
+			<h:outputText value="#{consultaReservaBean.reserva.datosPago.mesCaducidad}">
+				<f:convertNumber pattern="00" />
+			</h:outputText>
+			<h:outputText value="/#{consultaReservaBean.reserva.datosPago.anhoCaducidad}."/>
+			<br /><br />
+			<h:outputText value="Lista de habitaciones:"/>
+			<ul>
+				<ui:repeat value="#{consultaReservaBean.reserva.reservasHabitacion}" var="reservaHabitacion">
+					<li>
+						<h:outputText value="#{reservaHabitacion.numHabitaciones} " />
+						<h:outputText value="#{reservaHabitacion.habitacion.tipo.nombre}: " />
+						<h:outputText value="#{reservaHabitacion.numHabitaciones * 
+								reservaHabitacion.habitacion.precioPorNoche} € por noche." />
+					</li>
+				</ui:repeat>
+			</ul>
+		</h:form>
+		<br />
+		<h:form>
+			<h:button value="Ir a la página de inicio" outcome="inicio.xhtml" />
+		</h:form>
+	</h:body>
+</html>
