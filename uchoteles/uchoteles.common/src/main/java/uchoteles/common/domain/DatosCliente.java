@@ -12,18 +12,18 @@ import lombok.Setter;
 public class DatosCliente {
 	
 	@Id
-	@Column(name = "DNI_PK")
+	@Column(name = "DNI_PK", length = 9)
 	private String dni;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 128)
 	private String nombre;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 128)
 	private String primerApellido;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 128)
 	private String segundoApellido;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 255)
 	private String email;
 }

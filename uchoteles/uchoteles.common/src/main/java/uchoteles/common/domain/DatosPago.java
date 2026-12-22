@@ -14,10 +14,10 @@ import lombok.Setter;
 public class DatosPago {
 	
 	@Id
-	@Column(name = "NUMTARJETA_PK")
+	@Column(name = "NUMTARJETA_PK", length = 19)
 	private String numTarjeta;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 4)
 	private String cvc;
 	
 	@Column(nullable = false)

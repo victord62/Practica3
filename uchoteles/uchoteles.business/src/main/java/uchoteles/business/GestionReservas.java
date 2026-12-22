@@ -284,6 +284,22 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			return false;
 		}
 		
+		boolean dniLargo = dni.length() > 9;
+		boolean nombreLargo = nombre.length() > 128;
+		boolean apellido1Largo = apellido1.length() > 128;
+		boolean apellido2Largo;
+		boolean emailLargo = email.length() > 255;
+		
+		if (apellido2 == null) {
+			apellido2Largo = false;
+		} else {
+			apellido2Largo = apellido2.length() > 128;
+		}
+		
+		if (dniLargo || nombreLargo || apellido1Largo || apellido2Largo || emailLargo) {
+			return false;
+		}
+		
 		boolean dniFormato = dni.matches("[0-9]{8}[A-Z]{1}");
 		boolean nombreFormato = nombre.matches("[A-Za-zÀ-ÖØ-öø-ÿ ]+");
 		boolean apellido1Formato = apellido1.matches("[A-Za-zÀ-ÖØ-öø-ÿ ]+");
