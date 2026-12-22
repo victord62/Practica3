@@ -362,7 +362,7 @@ public class ConfirmarReservaTest {
 		ReservaHabitacion reservaHabitacion = new ReservaHabitacion();
 		reservaHabitacion.setHabitacion(habitacion2);
 		reservaHabitacion.setNumHabitaciones(3);
-		reservaHabitacion.setPrecioPorHabitacion(720.0);
+		reservaHabitacion.setPrecioPorHabitacion(240.0);
 		List<ReservaHabitacion> reservasHabitaciones = new ArrayList<ReservaHabitacion>();
 		reservasHabitaciones.add(reservaHabitacion);
 		reservaCompleta1.setReservasHabitacion(reservasHabitaciones);
@@ -735,7 +735,7 @@ public class ConfirmarReservaTest {
 	
 	/**
 	 * Test U2.22:
-	 * El nombre del cliente no tiene un formato válido
+	 * El nombre del cliente no tiene un formato valido
 	 */
 	@Test
 	public void testU2_22_reservaClienteNombreNoValido() {
@@ -789,7 +789,7 @@ public class ConfirmarReservaTest {
 	
 	/**
 	 * Test U2.25:
-	 * El primer apellido del cliente no tiene un formato válido
+	 * El primer apellido del cliente no tiene un formato valido
 	 */
 	@Test
 	public void testU2_25_reservaClienteApellido1NoValido() {
@@ -825,7 +825,7 @@ public class ConfirmarReservaTest {
 	
 	/**
 	 * Test U2.27:
-	 * El segundo apellido del cliente no tiene un formato válido
+	 * El segundo apellido del cliente no tiene un formato valido
 	 */
 	@Test
 	public void testU2_27_reservaClienteApellido2NoValido() {
