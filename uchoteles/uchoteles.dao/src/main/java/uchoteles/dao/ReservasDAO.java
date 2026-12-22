@@ -8,6 +8,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
+import uchoteles.common.domain.Hotel;
 import uchoteles.common.domain.Reserva;
 import uchoteles.common.interfaces.IReservasDAO;
 
@@ -68,15 +69,15 @@ public class ReservasDAO implements IReservasDAO {
 	}
 	
 	@Override
-	public List<Reserva> reservasPorHotel(int idHotel) {
+	public List<Reserva> reservasPorHotel(Hotel hotel) {
 		List<Reserva> reservasActuales;
 		
 		try {
-			String jpql = "SELECT r FROM RESERVAS r WHERE r.HOTEL_FK = :idHotel";
+			String jpql = "SELECT r FROM RESERVAS r WHERE r.hotel = :hotel";
 			reservasActuales = em.createQuery(jpql, Reserva.class)
-					.setParameter("idHotel", idHotel)
+					.setParameter("hotel", hotel)
 					.getResultList();
-		} catch (NoResultException e) { 
+		} catch (NoResultException e) {
 			reservasActuales = new ArrayList<Reserva>();
 		}
 		

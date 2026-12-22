@@ -350,7 +350,7 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			throw new IllegalArgumentException();
 		}
 		
-		return reservasDAO.reservasPorHotel(h.getIdHotel());
+		return reservasDAO.reservasPorHotel(h);
 	}
 	
 	@Override

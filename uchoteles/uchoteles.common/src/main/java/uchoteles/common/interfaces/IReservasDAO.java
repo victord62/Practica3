@@ -18,5 +18,5 @@ public interface IReservasDAO {
 	
 	public Reserva eliminarReserva(Reserva r);
 	
-	public List<Reserva> reservasPorHotel(int idHotel);
+	public List<Reserva> reservasPorHotel(Hotel h);
 }
