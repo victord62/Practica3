@@ -27,7 +27,7 @@ public class Hotel {
 	@TableGenerator(name = "HOTELES", allocationSize = 1)
 	private int idHotel;
 	
-	@Column(nullable = false, length = 255)
+	@Column(nullable = false, length = 255, unique = true)
 	private String nombre;
 	
 	@Column(nullable = false, length = 255)
