@@ -24,4 +24,39 @@
     <servlet-name>Faces Servlet</servlet-name>
     <url-pattern>*.xhtml</url-pattern>
   </servlet-mapping>
+  
+  <security-role>
+    <role-name>GERENTE</role-name>
+  </security-role>
+  
+  <security-constraint>
+    <web-resource-collection>
+        <web-resource-name>Panel de gestión</web-resource-name>
+        <url-pattern>/gerencia.xhtml</url-pattern>
+    </web-resource-collection>
+    <auth-constraint>
+        <role-name>GERENTE</role-name>
+    </auth-constraint>
+    <user-data-constraint>
+      <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+    </user-data-constraint>
+  </security-constraint>
+  
+  <security-constraint>
+    <web-resource-collection>
+        <web-resource-name>Lista de reservas de hotel</web-resource-name>
+        <url-pattern>/gerenciaReservas.xhtml</url-pattern>
+    </web-resource-collection>
+    <auth-constraint>
+        <role-name>GERENTE</role-name>
+    </auth-constraint>
+    <user-data-constraint>
+      <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+    </user-data-constraint>
+  </security-constraint>
+  
+  <login-config>
+    <auth-method>BASIC</auth-method>
+    <realm-name>file</realm-name>
+  </login-config>
 </web-app>
