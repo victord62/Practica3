@@ -7,6 +7,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.TableGenerator;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -18,6 +19,7 @@ public class Habitacion {
 	@Id
 	@Column(name = "IDHABITACION_PK")
 	@GeneratedValue(strategy = GenerationType.TABLE, generator = "HABITACIONES")
+	@TableGenerator(name = "HABITACIONES", allocationSize = 1)
 	private int idHabitacion;
 	
 	@Column(nullable = false)

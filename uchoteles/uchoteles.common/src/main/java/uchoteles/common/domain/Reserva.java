@@ -13,6 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.TableGenerator;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,6 +26,7 @@ public class Reserva {
 	@Id
 	@Column(name = "IDRESERVA_PK")
 	@GeneratedValue(strategy = GenerationType.TABLE, generator = "RESERVAS")
+	@TableGenerator(name = "RESERVAS", allocationSize = 1)
 	private int idReserva;
 	
 	@Column(nullable = false)

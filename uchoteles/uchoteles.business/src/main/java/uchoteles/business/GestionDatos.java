@@ -49,6 +49,11 @@ public class GestionDatos {
 	}
 	
 	private void inicializarDatos() {
+		List<Hotel> hoteles = hotelesDAO.hoteles();
+		if (hoteles.size() > 0) {
+			return;
+		}
+		
 		Habitacion habitacion1 = new Habitacion();
 		habitacion1.setPrecioPorNoche(550.0);
 		habitacion1.setExistentes(10);
