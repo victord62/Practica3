@@ -50,19 +50,16 @@ public class GestionDatos {
 	
 	private void inicializarDatos() {
 		Habitacion habitacion1 = new Habitacion();
-		habitacion1.setIdHabitacion(1);
 		habitacion1.setPrecioPorNoche(550.0);
 		habitacion1.setExistentes(10);
 		habitacion1.setTipo(TipoHabitacion.SUITE);
 		
 		Habitacion habitacion2 = new Habitacion();
-		habitacion2.setIdHabitacion(2);
 		habitacion2.setPrecioPorNoche(350.0);
 		habitacion2.setExistentes(16);
 		habitacion2.setTipo(TipoHabitacion.JUNIOR_SUITE);
 		
 		Habitacion habitacion3 = new Habitacion();
-		habitacion3.setIdHabitacion(3);
 		habitacion3.setPrecioPorNoche(200.0);
 		habitacion3.setExistentes(30);
 		habitacion3.setTipo(TipoHabitacion.DOBLE);
@@ -73,7 +70,6 @@ public class GestionDatos {
 		habitacionesHotel1.add(habitacion3);
 		
 		Hotel hotel1 = new Hotel();
-		hotel1.setIdHotel(1);
 		hotel1.setNombre("Gran Hotel Bali");
 		hotel1.setDireccion("Calle Luis Prendes 4");
 		hotel1.setLocalidad("Benidorm");
@@ -83,19 +79,16 @@ public class GestionDatos {
 		hotelesDAO.crearHotel(hotel1);
 		
 		Habitacion habitacion4 = new Habitacion();
-		habitacion4.setIdHabitacion(4);
 		habitacion4.setPrecioPorNoche(460.0);
 		habitacion4.setExistentes(8);
 		habitacion4.setTipo(TipoHabitacion.SUITE);
 		
 		Habitacion habitacion5 = new Habitacion();
-		habitacion5.setIdHabitacion(5);
 		habitacion5.setPrecioPorNoche(330.0);
 		habitacion5.setExistentes(12);
 		habitacion5.setTipo(TipoHabitacion.JUNIOR_SUITE);
 		
 		Habitacion habitacion6 = new Habitacion();
-		habitacion6.setIdHabitacion(6);
 		habitacion6.setPrecioPorNoche(120.0);
 		habitacion6.setExistentes(24);
 		habitacion6.setTipo(TipoHabitacion.DOBLE);
@@ -106,7 +99,6 @@ public class GestionDatos {
 		habitacionesHotel2.add(habitacion6);
 		
 		Hotel hotel2 = new Hotel();
-		hotel2.setIdHotel(2);
 		hotel2.setNombre("Hotel Gold Arcos");
 		hotel2.setDireccion("Calle de Lepanto 24");
 		hotel2.setLocalidad("Benidorm");
@@ -116,19 +108,16 @@ public class GestionDatos {
 		hotelesDAO.crearHotel(hotel2);
 		
 		Habitacion habitacion7 = new Habitacion();
-		habitacion7.setIdHabitacion(7);
 		habitacion7.setPrecioPorNoche(500.0);
 		habitacion7.setExistentes(5);
 		habitacion7.setTipo(TipoHabitacion.SUITE);
 		
 		Habitacion habitacion8 = new Habitacion();
-		habitacion8.setIdHabitacion(8);
 		habitacion8.setPrecioPorNoche(250.0);
 		habitacion8.setExistentes(11);
 		habitacion8.setTipo(TipoHabitacion.DOBLE);
 		
 		Habitacion habitacion9 = new Habitacion();
-		habitacion9.setIdHabitacion(9);
 		habitacion9.setPrecioPorNoche(125.0);
 		habitacion9.setExistentes(16);
 		habitacion9.setTipo(TipoHabitacion.INDIVIDUAL);
@@ -139,7 +128,6 @@ public class GestionDatos {
 		habitacionesHotel3.add(habitacion9);
 		
 		Hotel hotel3 = new Hotel();
-		hotel3.setIdHotel(3);
 		hotel3.setNombre("Villa del Mar Hotel");
 		hotel3.setDireccion("Avenida de la Armada Española 1");
 		hotel3.setLocalidad("Benidorm");
@@ -149,19 +137,16 @@ public class GestionDatos {
 		hotelesDAO.crearHotel(hotel3);
 		
 		Habitacion habitacion10 = new Habitacion();
-		habitacion10.setIdHabitacion(10);
 		habitacion10.setPrecioPorNoche(360.0);
 		habitacion10.setExistentes(2);
 		habitacion10.setTipo(TipoHabitacion.SUITE);
 		
 		Habitacion habitacion11 = new Habitacion();
-		habitacion11.setIdHabitacion(11);
 		habitacion11.setPrecioPorNoche(180.0);
 		habitacion11.setExistentes(14);
 		habitacion11.setTipo(TipoHabitacion.DOBLE);
 		
 		Habitacion habitacion12 = new Habitacion();
-		habitacion12.setIdHabitacion(12);
 		habitacion12.setPrecioPorNoche(80.0);
 		habitacion12.setExistentes(9);
 		habitacion12.setTipo(TipoHabitacion.INDIVIDUAL);
@@ -172,7 +157,6 @@ public class GestionDatos {
 		habitacionesHotel4.add(habitacion12);
 		
 		Hotel hotel4 = new Hotel();
-		hotel4.setIdHotel(4);
 		hotel4.setNombre("Hotel Villa Jerez");
 		hotel4.setDireccion("Avenida de la Cruz Roja 7");
 		hotel4.setLocalidad("Jerez de la Frontera");
@@ -182,13 +166,11 @@ public class GestionDatos {
 		hotelesDAO.crearHotel(hotel4);
 		
 		Habitacion habitacion13 = new Habitacion();
-		habitacion13.setIdHabitacion(13);
 		habitacion13.setPrecioPorNoche(90.0);
 		habitacion13.setExistentes(6);
 		habitacion13.setTipo(TipoHabitacion.DOBLE);
 		
 		Habitacion habitacion14 = new Habitacion();
-		habitacion14.setIdHabitacion(14);
 		habitacion14.setPrecioPorNoche(55.0);
 		habitacion14.setExistentes(8);
 		habitacion14.setTipo(TipoHabitacion.INDIVIDUAL);
@@ -198,7 +180,6 @@ public class GestionDatos {
 		habitacionesHotel5.add(habitacion14);
 		
 		Hotel hotel5 = new Hotel();
-		hotel5.setIdHotel(5);
 		hotel5.setNombre("Hotel Trafalgar");
 		hotel5.setDireccion("Calle Corredera 58");
 		hotel5.setLocalidad("Jerez de la Frontera");
@@ -208,13 +189,11 @@ public class GestionDatos {
 		hotelesDAO.crearHotel(hotel5);
 		
 		Habitacion habitacion15 = new Habitacion();
-		habitacion15.setIdHabitacion(15);
 		habitacion15.setPrecioPorNoche(140.0);
 		habitacion15.setExistentes(3);
 		habitacion15.setTipo(TipoHabitacion.DOBLE);
 		
 		Habitacion habitacion16 = new Habitacion();
-		habitacion16.setIdHabitacion(16);
 		habitacion16.setPrecioPorNoche(75.0);
 		habitacion16.setExistentes(2);
 		habitacion16.setTipo(TipoHabitacion.INDIVIDUAL);
@@ -224,7 +203,6 @@ public class GestionDatos {
 		habitacionesHotel6.add(habitacion16);
 		
 		Hotel hotel6 = new Hotel();
-		hotel6.setIdHotel(6);
 		hotel6.setNombre("Posada de San José");
 		hotel6.setDireccion("Ronda Julián Romero 4");
 		hotel6.setLocalidad("Cuenca");
@@ -234,7 +212,6 @@ public class GestionDatos {
 		hotelesDAO.crearHotel(hotel6);
 		
 		Habitacion habitacion17 = new Habitacion();
-		habitacion17.setIdHabitacion(17);
 		habitacion17.setPrecioPorNoche(1250.0);
 		habitacion17.setExistentes(1);
 		habitacion17.setTipo(TipoHabitacion.SUITE);
@@ -243,7 +220,6 @@ public class GestionDatos {
 		habitacionesHotel7.add(habitacion17);
 		
 		Hotel hotel7 = new Hotel();
-		hotel7.setIdHotel(7);
 		hotel7.setNombre("Hotel Caserío Aldeallana");
 		hotel7.setDireccion("Carretera Nacional 110 Km. 210,5");
 		hotel7.setLocalidad("Valdeprados");
@@ -278,7 +254,6 @@ public class GestionDatos {
 		reservasHabitaciones1.add(reservaHabitacion1);
 		
 		Reserva reserva1 = new Reserva();
-		reserva1.setIdReserva(1);
 		reserva1.setFechaRealizacion(fechaRealizacion);
 		reserva1.setFechaEntrada(fechaEntrada);
 		reserva1.setFechaSalida(fechaSalida);

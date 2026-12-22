@@ -22,7 +22,7 @@ import lombok.Setter;
 public class Reserva {
 	
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@GeneratedValue(strategy = GenerationType.TABLE, generator = "RESERVA")
 	private int idReserva;
 	
 	@Column(nullable = false)
