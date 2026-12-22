@@ -18,7 +18,7 @@
 		<h2>Buscar reserva existente:</h2>
 		<h:form>
 			<h:outputLabel value="Identificador de la reserva:" />
-			<h:inputText value="#{consultaReservaBean.id}" required="true" pt:required="required" />
+			<h:inputText value="#{consultaReservaBean.id}" required="true" pt:required="required" pt:pattern="[0-9]+" />
 			<h:outputLabel value="DNI del cliente:" />
 			<h:inputText value="#{consultaReservaBean.dni}" required="true" pt:required="required" 
 					pt:maxlength="9" pt:minlength="9" pt:pattern="[0-9]{8}[A-Z]{1}" />
