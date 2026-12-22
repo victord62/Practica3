@@ -55,6 +55,7 @@ public class ConfirmarReservaTest {
 	private static DatosCliente cliente1;
 	private static DatosPago tarjeta1;
 	private static Habitacion habitacion1;
+	private static Habitacion habitacion2;
 	private static Hotel hotel1;
 	private static Reserva reserva1;
 	
@@ -73,8 +74,8 @@ public class ConfirmarReservaTest {
 		tarjeta1 = new DatosPago();
 		tarjeta1.setNumTarjeta("91722");
 		tarjeta1.setCvc("930");
-		tarjeta1.setMesCaducidad(7);
-		tarjeta1.setAnhoCaducidad(2030);
+		tarjeta1.setMesCaducidad(10);
+		tarjeta1.setAnhoCaducidad(2026);
 		tarjeta1.setTipo(TipoTarjeta.DEBITO);
 		tarjeta1.setProveedor(ProveedorTarjeta.MASTERCARD);
 		
@@ -83,6 +84,12 @@ public class ConfirmarReservaTest {
 		habitacion1.setPrecioPorNoche(90.0);
 		habitacion1.setExistentes(10);
 		habitacion1.setTipo(TipoHabitacion.DOBLE);
+		
+		habitacion2 = new Habitacion();
+		habitacion2.setIdHabitacion(2);
+		habitacion2.setPrecioPorNoche(240.0);
+		habitacion2.setExistentes(3);
+		habitacion2.setTipo(TipoHabitacion.SUITE);
 		
 		hotel1 = new Hotel();
 		hotel1.setIdHotel(1);
@@ -93,7 +100,7 @@ public class ConfirmarReservaTest {
 		hotel1.setReservas(null);
 		hotel1.setHabitaciones(null);
 		
-		LocalDateTime fechaRealizacion = LocalDateTime.parse("2026-10-26T11:55");
+		LocalDateTime fechaRealizacion = LocalDateTime.parse("2026-10-26T11:50");
 		LocalDate fechaEntrada = LocalDate.parse("2026-11-11");
 		LocalDate fechaSalida = LocalDate.parse("2026-11-12");
 		ReservaHabitacion reservaHabitacion = new ReservaHabitacion();
@@ -153,6 +160,8 @@ public class ConfirmarReservaTest {
 	/**
 	 * Test U2.1:
 	 * Reserva existe
+	 * Tecnica AVL: Se realiza la reserva justo en el ultimo minuto del plazo permitido
+	 * Tecnica AVL: Se realiza la reserva con una tarjeta que justo va a caducar el mes que viene
 	 */
 	@Test
 	public void testU2_01_reservaExiste() {
@@ -164,6 +173,7 @@ public class ConfirmarReservaTest {
 		reservasHotel.add(reserva1);
 		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
 		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
 		Hotel hotelCompleto1 = copyHotel(hotel1);
 		hotelCompleto1.setReservas(reservasHotel);
 		hotelCompleto1.setHabitaciones(habitacionesHotel);
@@ -211,6 +221,7 @@ public class ConfirmarReservaTest {
 		List<Reserva> reservasHotel = new ArrayList<Reserva>();
 		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
 		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
 		Hotel hotelCompleto1 = copyHotel(hotel1);
 		hotelCompleto1.setReservas(reservasHotel);
 		hotelCompleto1.setHabitaciones(habitacionesHotel);
@@ -282,6 +293,7 @@ public class ConfirmarReservaTest {
 		reservasHotel.add(reservaCompleta1);
 		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
 		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
 		Hotel hotelCompleto1 = copyHotel(hotel1);
 		hotelCompleto1.setReservas(reservasHotel);
 		hotelCompleto1.setHabitaciones(habitacionesHotel);
@@ -303,10 +315,11 @@ public class ConfirmarReservaTest {
 	/**
 	 * Test U2.5:
 	 * El plazo para confirmar la reserva fue excedido
+	 * Tecnica AVL: El plazo fue excedido justo en el minuto actual
 	 */
 	@Test
 	public void testU2_05_reservaPlazoExcedido() {
-		LocalDateTime fechaRealizacion2 = LocalDateTime.parse("2026-10-26T11:30");
+		LocalDateTime fechaRealizacion2 = LocalDateTime.parse("2026-10-26T11:49");
 		Reserva reserva2 = copyReserva(reserva1);
 		reserva2.setFechaRealizacion(fechaRealizacion2);
 		
@@ -318,6 +331,7 @@ public class ConfirmarReservaTest {
 		reservasHotel.add(reserva2);
 		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
 		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
 		Hotel hotelCompleto1 = copyHotel(hotel1);
 		hotelCompleto1.setReservas(reservasHotel);
 		hotelCompleto1.setHabitaciones(habitacionesHotel);
@@ -338,15 +352,195 @@ public class ConfirmarReservaTest {
 	
 	/**
 	 * Test U2.6:
-	 * La tarjeta asociada a los datos de pago de la reserva ha expirado
+	 * Se ha modificado la lista de habitaciones previamente establecidas con la reserva
 	 */
 	@Test
-	public void testU2_06_reservaDatosPagoExpirados() {
+	public void testU2_06_reservaModificadasHabitaciones() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		ReservaHabitacion reservaHabitacion = new ReservaHabitacion();
+		reservaHabitacion.setHabitacion(habitacion2);
+		reservaHabitacion.setNumHabitaciones(3);
+		reservaHabitacion.setPrecioPorHabitacion(720.0);
+		List<ReservaHabitacion> reservasHabitaciones = new ArrayList<ReservaHabitacion>();
+		reservasHabitaciones.add(reservaHabitacion);
+		reservaCompleta1.setReservasHabitacion(reservasHabitaciones);
+		
+		List<Reserva> reservasHotel = new ArrayList<Reserva>();
+		reservasHotel.add(reserva1);
+		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
+		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
+		Hotel hotelCompleto1 = copyHotel(hotel1);
+		hotelCompleto1.setReservas(reservasHotel);
+		hotelCompleto1.setHabitaciones(habitacionesHotel);
+		
+		when(mockHotelesDAO.hotel(hotel1.getIdHotel())).thenReturn(hotelCompleto1);
+		when(mockReservasDAO.reserva(reservaCompleta1.getIdReserva())).thenReturn(reserva1);
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verify(mockHotelesDAO, times(1)).hotel(hotel1.getIdHotel());
+		verify(mockHotelesDAO, never()).crearHotel(any());
+		verify(mockHotelesDAO, never()).modificarHotel(any());
+		verify(mockHotelesDAO, never()).eliminarHotel(any());
+		verify(mockReservasDAO, times(1)).reserva(reservaCompleta1.getIdReserva());
+		verify(mockReservasDAO, never()).modificarReserva(any());
+		verify(mockReservasDAO, never()).crearReserva(any());
+		verify(mockReservasDAO, never()).eliminarReserva(any());
+	}
+	
+	/**
+	 * Test U2.7:
+	 * Se ha modificado el identificador previamente establecido con la reserva
+	 */
+	@Test
+	public void testU2_07_reservaModificadaIdentificador() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		reservaCompleta1.setIdReserva(5);
+		
+		List<Reserva> reservasHotel = new ArrayList<Reserva>();
+		reservasHotel.add(reserva1);
+		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
+		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
+		Hotel hotelCompleto1 = copyHotel(hotel1);
+		hotelCompleto1.setReservas(reservasHotel);
+		hotelCompleto1.setHabitaciones(habitacionesHotel);
+		
+		when(mockHotelesDAO.hotel(hotel1.getIdHotel())).thenReturn(hotelCompleto1);
+		when(mockReservasDAO.reserva(reservaCompleta1.getIdReserva())).thenReturn(reserva1);
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verify(mockHotelesDAO, times(1)).hotel(hotel1.getIdHotel());
+		verify(mockHotelesDAO, never()).crearHotel(any());
+		verify(mockHotelesDAO, never()).modificarHotel(any());
+		verify(mockHotelesDAO, never()).eliminarHotel(any());
+		verify(mockReservasDAO, times(1)).reserva(reservaCompleta1.getIdReserva());
+		verify(mockReservasDAO, never()).modificarReserva(any());
+		verify(mockReservasDAO, never()).crearReserva(any());
+		verify(mockReservasDAO, never()).eliminarReserva(any());
+	}
+	
+	/**
+	 * Test U2.8:
+	 * Se ha modificado la fecha de realizacion previamente establecida con la reserva
+	 */
+	@Test
+	public void testU2_08_reservaModificadaFechaRealizacion() {
+		LocalDateTime fechaRealizacion2 = LocalDateTime.parse("2026-10-25T16:30");
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		reservaCompleta1.setFechaRealizacion(fechaRealizacion2);
+		
+		List<Reserva> reservasHotel = new ArrayList<Reserva>();
+		reservasHotel.add(reserva1);
+		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
+		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
+		Hotel hotelCompleto1 = copyHotel(hotel1);
+		hotelCompleto1.setReservas(reservasHotel);
+		hotelCompleto1.setHabitaciones(habitacionesHotel);
+		
+		when(mockHotelesDAO.hotel(hotel1.getIdHotel())).thenReturn(hotelCompleto1);
+		when(mockReservasDAO.reserva(reservaCompleta1.getIdReserva())).thenReturn(reserva1);
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verify(mockHotelesDAO, times(1)).hotel(hotel1.getIdHotel());
+		verify(mockHotelesDAO, never()).crearHotel(any());
+		verify(mockHotelesDAO, never()).modificarHotel(any());
+		verify(mockHotelesDAO, never()).eliminarHotel(any());
+		verify(mockReservasDAO, times(1)).reserva(reservaCompleta1.getIdReserva());
+		verify(mockReservasDAO, never()).modificarReserva(any());
+		verify(mockReservasDAO, never()).crearReserva(any());
+		verify(mockReservasDAO, never()).eliminarReserva(any());
+	}
+	
+	/**
+	 * Test U2.9:
+	 * Se ha modificado la fecha de entrada previamente establecida con la reserva
+	 */
+	@Test
+	public void testU2_09_reservaModificadaFechaEntrada() {
+		LocalDate fechaEntrada2 = LocalDate.parse("2026-11-10");
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		reservaCompleta1.setFechaEntrada(fechaEntrada2);
+		
+		List<Reserva> reservasHotel = new ArrayList<Reserva>();
+		reservasHotel.add(reserva1);
+		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
+		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
+		Hotel hotelCompleto1 = copyHotel(hotel1);
+		hotelCompleto1.setReservas(reservasHotel);
+		hotelCompleto1.setHabitaciones(habitacionesHotel);
+		
+		when(mockHotelesDAO.hotel(hotel1.getIdHotel())).thenReturn(hotelCompleto1);
+		when(mockReservasDAO.reserva(reservaCompleta1.getIdReserva())).thenReturn(reserva1);
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verify(mockHotelesDAO, times(1)).hotel(hotel1.getIdHotel());
+		verify(mockHotelesDAO, never()).crearHotel(any());
+		verify(mockHotelesDAO, never()).modificarHotel(any());
+		verify(mockHotelesDAO, never()).eliminarHotel(any());
+		verify(mockReservasDAO, times(1)).reserva(reservaCompleta1.getIdReserva());
+		verify(mockReservasDAO, never()).modificarReserva(any());
+		verify(mockReservasDAO, never()).crearReserva(any());
+		verify(mockReservasDAO, never()).eliminarReserva(any());
+	}
+	
+	/**
+	 * Test U2.10:
+	 * Se ha modificado la fecha de salida previamente establecida con la reserva
+	 */
+	@Test
+	public void testU2_10_reservaModificadaFechaSalida() {
+		LocalDate fechaSalida2 = LocalDate.parse("2026-11-13");
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		reservaCompleta1.setFechaSalida(fechaSalida2);
+		
+		List<Reserva> reservasHotel = new ArrayList<Reserva>();
+		reservasHotel.add(reserva1);
+		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
+		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
+		Hotel hotelCompleto1 = copyHotel(hotel1);
+		hotelCompleto1.setReservas(reservasHotel);
+		hotelCompleto1.setHabitaciones(habitacionesHotel);
+		
+		when(mockHotelesDAO.hotel(hotel1.getIdHotel())).thenReturn(hotelCompleto1);
+		when(mockReservasDAO.reserva(reservaCompleta1.getIdReserva())).thenReturn(reserva1);
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verify(mockHotelesDAO, times(1)).hotel(hotel1.getIdHotel());
+		verify(mockHotelesDAO, never()).crearHotel(any());
+		verify(mockHotelesDAO, never()).modificarHotel(any());
+		verify(mockHotelesDAO, never()).eliminarHotel(any());
+		verify(mockReservasDAO, times(1)).reserva(reservaCompleta1.getIdReserva());
+		verify(mockReservasDAO, never()).modificarReserva(any());
+		verify(mockReservasDAO, never()).crearReserva(any());
+		verify(mockReservasDAO, never()).eliminarReserva(any());
+	}
+	
+	/**
+	 * Test U2.11:
+	 * La tarjeta asociada a los datos de pago de la reserva ha expirado
+	 * Tecnica AVL: La tarjeta ha caducado justo empezando el mes actual
+	 */
+	@Test
+	public void testU2_11_reservaDatosPagoExpirados() {
 		DatosPago tarjeta2 = new DatosPago();
 		tarjeta2.setNumTarjeta("46621");
 		tarjeta2.setCvc("747");
-		tarjeta2.setMesCaducidad(5);
-		tarjeta2.setAnhoCaducidad(2025);
+		tarjeta2.setMesCaducidad(9);
+		tarjeta2.setAnhoCaducidad(2026);
 		tarjeta2.setTipo(TipoTarjeta.CREDITO);
 		tarjeta2.setProveedor(ProveedorTarjeta.VISA);
 		
@@ -361,11 +555,11 @@ public class ConfirmarReservaTest {
 	}
 	
 	/**
-	 * Test U2.7:
+	 * Test U2.12:
 	 * Los datos de pago indicados son nulos
 	 */
 	@Test
-	public void testU2_07_reservaDatosPagoNulos() {
+	public void testU2_12_reservaDatosPagoNulos() {
 		Reserva reservaCompleta1 = copyReserva(reserva1);
 		reservaCompleta1.setDatosCliente(cliente1);
 		reservaCompleta1.setDatosPago(null);
@@ -377,11 +571,11 @@ public class ConfirmarReservaTest {
 	}
 	
 	/**
-	 * Test U2.8:
+	 * Test U2.13:
 	 * El cliente indicado es nulo
 	 */
 	@Test
-	public void testU2_08_reservaClienteNulo() {
+	public void testU2_13_reservaClienteNulo() {
 		Reserva reservaCompleta1 = copyReserva(reserva1);
 		reservaCompleta1.setDatosCliente(null);
 		reservaCompleta1.setDatosPago(tarjeta1);
@@ -393,11 +587,11 @@ public class ConfirmarReservaTest {
 	}
 	
 	/**
-	 * Test U2.9:
+	 * Test U2.14:
 	 * El hotel indicado es nulo
 	 */
 	@Test
-	public void testU2_09_reservaHotelNulo() {
+	public void testU2_14_reservaHotelNulo() {
 		Reserva reservaCompleta1 = copyReserva(reserva1);
 		reservaCompleta1.setDatosCliente(cliente1);
 		reservaCompleta1.setDatosPago(tarjeta1);
@@ -409,11 +603,11 @@ public class ConfirmarReservaTest {
 	}
 	
 	/**
-	 * Test U2.10:
+	 * Test U2.15:
 	 * El hotel indicado no existe
 	 */
 	@Test
-	public void testU2_10_reservaHotelInexistente() {
+	public void testU2_15_reservaHotelInexistente() {
 		Reserva reservaCompleta1 = copyReserva(reserva1);
 		reservaCompleta1.setDatosCliente(cliente1);
 		reservaCompleta1.setDatosPago(tarjeta1);
@@ -438,11 +632,11 @@ public class ConfirmarReservaTest {
 	}
 	
 	/**
-	 * Test U2.11:
+	 * Test U2.16:
 	 * La reserva indicada es nula
 	 */
 	@Test
-	public void testU2_11_reservaNula() {
+	public void testU2_16_reservaNula() {
 		assertThrows(IllegalArgumentException.class, () -> sut.confirmarReserva(null, hotel1));
 		
 		verifyNoInteractions(mockHotelesDAO);
@@ -463,6 +657,7 @@ public class ConfirmarReservaTest {
 		reservasHotel.add(reserva1);
 		List<Habitacion> habitacionesHotel = new ArrayList<Habitacion>();
 		habitacionesHotel.add(habitacion1);
+		habitacionesHotel.add(habitacion2);
 		Hotel hotelCompleto1 = copyHotel(hotel1);
 		hotelCompleto1.setReservas(reservasHotel);
 		hotelCompleto1.setHabitaciones(habitacionesHotel);
