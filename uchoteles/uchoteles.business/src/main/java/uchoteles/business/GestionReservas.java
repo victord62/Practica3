@@ -8,6 +8,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 import lombok.NoArgsConstructor;
@@ -17,6 +19,7 @@ import uchoteles.common.interfaces.*;
 
 @Stateless
 @NoArgsConstructor
+@DeclareRoles("GERENTE")
 public class GestionReservas implements IGestionReservasUsuario, IGestionReservasGerente {
 	
 	@EJB
@@ -345,6 +348,7 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 	}
 	
 	@Override
+	@RolesAllowed("GERENTE")
 	public List<Reserva> consultarReservas(Hotel h) {
 		if (h == null) {
 			throw new IllegalArgumentException();

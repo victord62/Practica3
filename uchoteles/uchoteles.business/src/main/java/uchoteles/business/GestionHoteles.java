@@ -2,6 +2,8 @@ package uchoteles.business;
 
 import java.util.List;
 
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 import lombok.NoArgsConstructor;
@@ -11,12 +13,14 @@ import uchoteles.common.interfaces.*;
 
 @Stateless
 @NoArgsConstructor
+@DeclareRoles("GERENTE")
 public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 	
 	@EJB
 	private IHotelesDAO hotelesDAO;
 	
 	@Override
+	@RolesAllowed("GERENTE")
 	public List<Habitacion> consultarTiposHabitaciones(Hotel h) {
 		if (h == null) {
 			throw new IllegalArgumentException();
@@ -27,6 +31,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 	}
 
 	@Override
+	@RolesAllowed("GERENTE")
 	public Habitacion agregarTipoHabitacion(Hotel h, Habitacion r) {
 		if ((h == null) || (r == null)) {
 			throw new IllegalArgumentException();
@@ -55,6 +60,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 	}
 
 	@Override
+	@RolesAllowed("GERENTE")
 	public Habitacion modificarTipoHabitacion(Hotel h, Habitacion r) {
 		if ((h == null) || (r == null)) {
 			throw new IllegalArgumentException();
@@ -86,6 +92,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 	}
 
 	@Override
+	@RolesAllowed("GERENTE")
 	public Habitacion eliminarTipoHabitacion(Hotel h, Habitacion r) {
 		if ((h == null) || (r == null)) {
 			throw new IllegalArgumentException();

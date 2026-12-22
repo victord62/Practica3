@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.security.DenyAll;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Singleton;
 import jakarta.ejb.Startup;
@@ -35,6 +36,7 @@ public class GestionDatos {
 	private IReservasDAO reservasDAO;
 	
 	@PostConstruct
+	@DenyAll
 	public void inicializar() {
 		if (DATOS_EJEMPLO) {
 			inicializarDatos();
