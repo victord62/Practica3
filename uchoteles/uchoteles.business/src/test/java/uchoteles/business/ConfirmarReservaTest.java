@@ -644,11 +644,483 @@ public class ConfirmarReservaTest {
 	}
 	
 	/**
-	 * Test U2.12:
+	 * Test U2.17:
+	 * El DNI del cliente es nulo
+	 */
+	@Test
+	public void testU2_17_reservaClienteDNINulo() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setDni(null);
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.18:
+	 * El DNI del cliente es una cadena vacia
+	 */
+	@Test
+	public void testU2_18_reservaClienteDNIVacio() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setDni(" ");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.19:
+	 * El DNI del cliente no sigue el formato correcto
+	 */
+	@Test
+	public void testU2_19_reservaClienteDNINoValido() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setDni("12345678");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.20:
+	 * El nombre del cliente es nulo
+	 */
+	@Test
+	public void testU2_20_reservaClienteNombreNulo() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setNombre(null);
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.21:
+	 * El nombre del cliente es una cadena vacia
+	 */
+	@Test
+	public void testU2_21_reservaClienteNombreVacio() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setNombre(" ");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.22:
+	 * El nombre del cliente no tiene un formato válido
+	 */
+	@Test
+	public void testU2_22_reservaClienteNombreNoValido() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setNombre("Гарри");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.23:
+	 * El primer apellido del cliente es nulo
+	 */
+	@Test
+	public void testU2_23_reservaClienteApellido1Nulo() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setPrimerApellido(null);
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.24:
+	 * El primer apellido del cliente es una cadena vacia
+	 */
+	@Test
+	public void testU2_24_reservaClienteApellido1Vacio() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setPrimerApellido(" ");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.25:
+	 * El primer apellido del cliente no tiene un formato válido
+	 */
+	@Test
+	public void testU2_25_reservaClienteApellido1NoValido() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setPrimerApellido("Каспаров");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.26:
+	 * El segundo apellido del cliente es una cadena vacia
+	 */
+	@Test
+	public void testU2_26_reservaClienteApellido2Vacio() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setSegundoApellido(" ");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.27:
+	 * El segundo apellido del cliente no tiene un formato válido
+	 */
+	@Test
+	public void testU2_27_reservaClienteApellido2NoValido() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setSegundoApellido("Пажитнов");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.28:
+	 * El email del cliente es nulo
+	 */
+	@Test
+	public void testU2_28_reservaClienteEmailNulo() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setEmail(null);
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.29:
+	 * El email del cliente es una cadena vacia
+	 */
+	@Test
+	public void testU2_29_reservaClienteEmailVacio() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setEmail(" ");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.30:
+	 * El email del cliente no sigue el formato correcto
+	 */
+	@Test
+	public void testU2_30_reservaClienteEmailNoValido() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosCliente cliente2 = copyCliente(cliente1);
+		cliente2.setEmail("mar@telefonica");
+		reservaCompleta1.setDatosCliente(cliente2);
+		reservaCompleta1.setDatosPago(tarjeta1);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.31:
+	 * El numero de la tarjeta de pago es nulo
+	 */
+	@Test
+	public void testU2_31_reservaTarjetaNumeroNulo() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setNumTarjeta(null);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.32:
+	 * El numero de la tarjeta de pago es una cadena vacia
+	 */
+	@Test
+	public void testU2_32_reservaTarjetaNumeroVacio() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setNumTarjeta(" ");
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.33:
+	 * El numero de la tarjeta de pago no sigue el formato correcto
+	 */
+	@Test
+	public void testU2_33_reservaTarjetaNumeroNoValido() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setNumTarjeta("66933-234001 98");
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.34:
+	 * El cvc de la tarjeta de pago es nulo
+	 */
+	@Test
+	public void testU2_34_reservaTarjetaCVCNulo() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setCvc(null);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.35:
+	 * El cvc de la tarjeta de pago es una cadena vacia
+	 */
+	@Test
+	public void testU2_35_reservaTarjetaCVCVacio() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setCvc(" ");
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.36:
+	 * El cvc de la tarjeta de pago no sigue el formato correcto
+	 */
+	@Test
+	public void testU2_36_reservaTarjetaCVCNoValido() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setCvc("1-2-3");
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.37:
+	 * El mes de caducidad de la tarjeta de pago no sigue el formato correcto
+	 * Tecnica AVL: Primer valor no valido del rango inferior
+	 */
+	@Test
+	public void testU2_37_reservaTarjetaMesCaducidadNoValido1() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setMesCaducidad(0);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.38:
+	 * El mes de caducidad de la tarjeta de pago no sigue el formato correcto
+	 * Tecnica AVL: Primer valor no valido del rango superior
+	 */
+	@Test
+	public void testU2_38_reservaTarjetaMesCaducidadNoValido2() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setMesCaducidad(13);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.39:
+	 * El año de caducidad de la tarjeta de pago no sigue el formato correcto
+	 * Tecnica AVL: Primer valor no valido del rango inferior
+	 */
+	@Test
+	public void testU2_39_reservaTarjetaAnhoCaducidadNoValido1() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setAnhoCaducidad(1999);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.40:
+	 * El año de caducidad de la tarjeta de pago no sigue el formato correcto
+	 * Tecnica AVL: Primer valor no valido del rango superior
+	 */
+	@Test
+	public void testU2_40_reservaTarjetaAnhoCaducidadNoValido2() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setAnhoCaducidad(10000);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.41:
+	 * El proveedor de la tarjeta de pago es nulo
+	 */
+	@Test
+	public void testU2_41_reservaTarjetaProveedorNulo() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setProveedor(null);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.42:
+	 * El tipo de la tarjeta de pago es nulo
+	 */
+	@Test
+	public void testU2_42_reservaTarjetaTipoNulo() {
+		Reserva reservaCompleta1 = copyReserva(reserva1);
+		DatosPago tarjeta2 = copyTarjeta(tarjeta1);
+		tarjeta2.setTipo(null);
+		reservaCompleta1.setDatosCliente(cliente1);
+		reservaCompleta1.setDatosPago(tarjeta2);
+		
+		assertThrows(InvalidDataException.class, () -> sut.confirmarReserva(reservaCompleta1, hotel1));
+		
+		verifyNoInteractions(mockHotelesDAO);
+		verifyNoInteractions(mockReservasDAO);
+	}
+	
+	/**
+	 * Test U2.43:
 	 * BBDD no accesible
 	 */
 	@Test
-	public void testU2_12_falloBaseDatos() {
+	public void testU2_43_falloBaseDatos() {
 		Reserva reservaCompleta1 = copyReserva(reserva1);
 		reservaCompleta1.setDatosCliente(cliente1);
 		reservaCompleta1.setDatosPago(tarjeta1);
@@ -721,5 +1193,36 @@ public class ConfirmarReservaTest {
 		}
 		
 		return reservaCopy;
+	}
+	
+	/**
+	 * Metodo auxiliar para hacer una copia en memoria de un objeto de datos cliente
+	 * @param cliente el objeto de datos cliente que se desea clonar
+	 * @return el objeto de datos cliente clonado
+	 */
+	private DatosCliente copyCliente(DatosCliente cliente) {
+		DatosCliente clienteCopy = new DatosCliente();
+		clienteCopy.setDni(cliente.getDni());
+		clienteCopy.setNombre(cliente.getNombre());
+		clienteCopy.setPrimerApellido(cliente.getPrimerApellido());
+		clienteCopy.setSegundoApellido(cliente.getSegundoApellido());
+		clienteCopy.setEmail(cliente.getEmail());
+		return clienteCopy;
+	}
+	
+	/**
+	 * Metodo auxiliar para hacer una copia en memoria de un objeto de datos pago
+	 * @param tarjeta el objeto de datos pago que se desea clonar
+	 * @return el objeto de datos pago clonado
+	 */
+	private DatosPago copyTarjeta(DatosPago tarjeta) {
+		DatosPago tarjetaCopy = new DatosPago();
+		tarjetaCopy.setNumTarjeta(tarjeta.getNumTarjeta());
+		tarjetaCopy.setCvc(tarjeta.getCvc());
+		tarjetaCopy.setMesCaducidad(tarjeta.getMesCaducidad());
+		tarjetaCopy.setAnhoCaducidad(tarjeta.getAnhoCaducidad());
+		tarjetaCopy.setTipo(tarjeta.getTipo());
+		tarjetaCopy.setProveedor(tarjeta.getProveedor());
+		return tarjetaCopy;
 	}
 }
