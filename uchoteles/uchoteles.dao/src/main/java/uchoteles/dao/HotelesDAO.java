@@ -19,7 +19,7 @@ public class HotelesDAO implements IHotelesDAO {
 	
 	@Override
 	public List<Hotel> hoteles() {
-		String jpql = "SELECT h FROM Hotel h";
+		String jpql = "SELECT h FROM HOTELES h";
 		return em.createQuery(jpql, Hotel.class)
 				.getResultList();
 	}
@@ -72,7 +72,7 @@ public class HotelesDAO implements IHotelesDAO {
 		Hotel hotelActual;
 		
 		try {
-			String jpql = "SELECT h FROM Hotel h WHERE h.nombre = :nombre";
+			String jpql = "SELECT h FROM HOTELES h WHERE h.nombre = :nombre";
 			hotelActual = em.createQuery(jpql, Hotel.class)
 					.setParameter("nombre", nombre)
 					.getSingleResult();
@@ -88,7 +88,7 @@ public class HotelesDAO implements IHotelesDAO {
 		List<Hotel> hotelesActuales;
 		
 		try {
-			String jpql = "SELECT h FROM Hotel h WHERE h.localidad = :localidad";
+			String jpql = "SELECT h FROM HOTELES h WHERE h.localidad = :localidad";
 			hotelesActuales = em.createQuery(jpql, Hotel.class)
 					.setParameter("localidad", localidad)
 					.getResultList();

@@ -12,11 +12,12 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter @Setter @NoArgsConstructor
-@Entity
+@Entity(name = "RESERVASHABITACIONES")
 public class ReservaHabitacion {
 	
 	@Id
-	@GeneratedValue(strategy = GenerationType.TABLE, generator = "RESERVAHABITACION")
+	@Column(name = "IDRESERVAHABITACION_PK")
+	@GeneratedValue(strategy = GenerationType.TABLE, generator = "RESERVASHABITACIONES")
 	private int idReservaHabitacion;
 	
 	@Column(nullable = false)

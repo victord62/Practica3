@@ -10,10 +10,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter @Setter @NoArgsConstructor
-@Entity
+@Entity(name = "DATOSPAGO")
 public class DatosPago {
 	
 	@Id
+	@Column(name = "NUMTARJETA_PK")
 	private String numTarjeta;
 	
 	@Column(nullable = false)

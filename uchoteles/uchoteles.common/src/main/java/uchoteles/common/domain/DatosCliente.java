@@ -8,10 +8,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter @Setter @NoArgsConstructor
-@Entity
+@Entity(name = "DATOSCLIENTES")
 public class DatosCliente {
 	
 	@Id
+	@Column(name = "DNI_PK")
 	private String dni;
 	
 	@Column(nullable = false)

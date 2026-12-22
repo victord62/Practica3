@@ -19,7 +19,7 @@ public class ReservasDAO implements IReservasDAO {
 	
 	@Override
 	public List<Reserva> reservas() {
-		String jpql = "SELECT r FROM Reserva r";
+		String jpql = "SELECT r FROM RESERVAS r";
 		return em.createQuery(jpql, Reserva.class)
 				.getResultList();
 	}
@@ -72,7 +72,7 @@ public class ReservasDAO implements IReservasDAO {
 		List<Reserva> reservasActuales;
 		
 		try {
-			String jpql = "SELECT r FROM Reserva r WHERE r.HOTEL_FK = :idHotel";
+			String jpql = "SELECT r FROM RESERVAS r WHERE r.HOTEL_FK = :idHotel";
 			reservasActuales = em.createQuery(jpql, Reserva.class)
 					.setParameter("idHotel", idHotel)
 					.getResultList();

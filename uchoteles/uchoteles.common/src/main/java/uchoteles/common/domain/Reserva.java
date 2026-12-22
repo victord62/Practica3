@@ -10,6 +10,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotEmpty;
@@ -18,11 +19,12 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter @Setter @NoArgsConstructor
-@Entity
+@Entity(name = "RESERVAS")
 public class Reserva {
 	
 	@Id
-	@GeneratedValue(strategy = GenerationType.TABLE, generator = "RESERVA")
+	@Column(name = "IDRESERVA_PK")
+	@GeneratedValue(strategy = GenerationType.TABLE, generator = "RESERVAS")
 	private int idReserva;
 	
 	@Column(nullable = false)
@@ -35,12 +37,15 @@ public class Reserva {
 	private LocalDate fechaSalida;
 	
 	@ManyToOne(cascade = CascadeType.PERSIST)
+	@JoinColumn(name = "DATOSCLIENTE_FK")
 	private DatosCliente datosCliente;
 	
 	@ManyToOne(cascade = CascadeType.PERSIST)
+	@JoinColumn(name = "DATOSPAGO_FK")
 	private DatosPago datosPago;
 	
 	@OneToMany(cascade = CascadeType.PERSIST)
+	@JoinColumn(name = "RESERVA_FK")
 	@NotEmpty
 	private List<ReservaHabitacion> reservasHabitacion;
 	
