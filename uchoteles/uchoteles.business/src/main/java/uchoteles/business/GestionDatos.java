@@ -41,13 +41,6 @@ public class GestionDatos {
 		}
 	}
 	
-	public void borrarDatos() {
-		List<Hotel> hoteles = hotelesDAO.hoteles();
-		for (Hotel hotel : hoteles) {
-			hotelesDAO.eliminarHotel(hotel);
-		}
-	}
-	
 	private void inicializarDatos() {
 		List<Hotel> hoteles = hotelesDAO.hoteles();
 		if (hoteles.size() > 0) {
