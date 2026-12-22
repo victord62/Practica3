@@ -78,6 +78,7 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 		reserva.setFechaEntrada(fechaEntrada);
 		reserva.setFechaSalida(fechaSalida);
 		reserva.setReservasHabitacion(habitaciones);
+		reserva.setHotel(hotelActual);
 		Reserva resultado = reservasDAO.crearReserva(reserva);
 		
 		List<Reserva> reservasHotel = hotelActual.getReservas();
