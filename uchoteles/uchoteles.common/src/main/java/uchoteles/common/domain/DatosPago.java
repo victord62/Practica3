@@ -2,6 +2,7 @@ package uchoteles.common.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import lombok.Getter;
@@ -24,11 +25,11 @@ public class DatosPago {
 	@Column(nullable = false)
 	private int anhoCaducidad;
 	
-	@Enumerated
+	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private TipoTarjeta tipo;
 	
-	@Enumerated
+	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private ProveedorTarjeta proveedor;
 }
