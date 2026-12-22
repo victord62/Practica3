@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
+	
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<link rel="icon" type="image/png" href="assets/img/favicon.png" />
+		<link rel="stylesheet" href="assets/bootstrap/3.4.1/css/bootstrap.min.css" />
+		<link rel="stylesheet" href="assets/fonts/roboto.css" />
+		<link rel="stylesheet" href="assets/style/style.css" />
+		<title>Lista de reservas de hotel</title>
+	</head>
+	<h:body>
+		<h1>Lista de reservas de hotel</h1>
+		<h:form>
+			<h:outputLabel value="Hotel: #{gerenciaBean.hotel.nombre}" />
+			<br /><br />
+			<h:dataTable value="#{gerenciaBean.reservas}" var="reserva" border="1">
+				<h:column>
+					<f:facet name="header">ID</f:facet>
+					<h:outputText value="#{reserva.idReserva}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Fecha de realización</f:facet>
+					<h:outputText value="#{reserva.fechaRealizacion}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Fecha de entrada</f:facet>
+					<h:outputText value="#{reserva.fechaEntrada}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Fecha de salida</f:facet>
+					<h:outputText value="#{reserva.fechaSalida}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">DNI del cliente</f:facet>
+					<h:outputText value="#{reserva.datosCliente.dni}" />
+				</h:column>
+			</h:dataTable>
+		</h:form>
+		<br />
+		<h:form>
+			<h:button value="Ir a la página de inicio" outcome="inicio.xhtml" />
+		</h:form>
+	</h:body>
+</html>
