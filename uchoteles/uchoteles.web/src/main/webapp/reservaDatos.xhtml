@@ -21,10 +21,10 @@
 				<h2>Datos bancarios:</h2>
 				<h:outputLabel value="Número de la tarjeta*:" />
 				<h:inputText value="#{reservaBean.numTarjeta}" required="true" pt:required="required" 
-						pt:maxlength="19" pt:minlength="8" pt:pattern="[0-9]+" pt:placeholder="1234567890" /><br />
+						pt:maxlength="19" pt:minlength="8" pt:pattern="[0-9]{8,19}" pt:placeholder="1234567890" /><br />
 				<h:outputLabel value="Código CVC*:" />
 				<h:inputText value="#{reservaBean.cvc}" required="true" pt:required="required" 
-						pt:maxlength="4" pt:minlength="3" pt:pattern="[0-9]+" pt:placeholder="123"/><br />
+						pt:maxlength="4" pt:minlength="3" pt:pattern="[0-9]{3,4}" pt:placeholder="123"/><br />
 				<h:outputLabel value="Mes de caducidad*:" />
 				<h:inputText value="#{reservaBean.mesCaducidad}" required="true" pt:required="required" 
 						pt:maxlength="2" pt:type="number" pt:min="0" pt:max="12" pt:step="1" pt:pattern="[0-9]+" pt:placeholder="12"/><br />

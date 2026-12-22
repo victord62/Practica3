@@ -72,7 +72,7 @@ public class ConfirmarReservaTest {
 		cliente1.setEmail("mar@telefonica.net");
 		
 		tarjeta1 = new DatosPago();
-		tarjeta1.setNumTarjeta("91722");
+		tarjeta1.setNumTarjeta("91722007");
 		tarjeta1.setCvc("930");
 		tarjeta1.setMesCaducidad(10);
 		tarjeta1.setAnhoCaducidad(2026);
@@ -537,7 +537,7 @@ public class ConfirmarReservaTest {
 	@Test
 	public void testU2_11_reservaDatosPagoExpirados() {
 		DatosPago tarjeta2 = new DatosPago();
-		tarjeta2.setNumTarjeta("46621");
+		tarjeta2.setNumTarjeta("46621006");
 		tarjeta2.setCvc("747");
 		tarjeta2.setMesCaducidad(9);
 		tarjeta2.setAnhoCaducidad(2026);

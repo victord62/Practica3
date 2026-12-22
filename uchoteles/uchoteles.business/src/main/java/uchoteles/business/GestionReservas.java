@@ -223,8 +223,8 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			return false;
 		}
 		
-		boolean numTarjetaFormato = numTarjeta.matches("[0-9]+");
-		boolean cvcFormato = cvc.matches("[0-9]+");
+		boolean numTarjetaFormato = numTarjeta.matches("[0-9]{8,19}");
+		boolean cvcFormato = cvc.matches("[0-9]{3,4}");
 		boolean mesCaducidadFormato = mesCaducidad >= 1 && mesCaducidad <= 12;
 		boolean anhoCaducidadFormato = anhoCaducidad >= 2000 && anhoCaducidad <= 9999;
 		

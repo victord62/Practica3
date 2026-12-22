@@ -56,7 +56,7 @@ public class CrearReservaDAOTest {
 		cliente1.setEmail("mar@telefonica.net");
 		
 		tarjeta1 = new DatosPago();
-		tarjeta1.setNumTarjeta("91722");
+		tarjeta1.setNumTarjeta("91722007");
 		tarjeta1.setCvc("930");
 		tarjeta1.setMesCaducidad(7);
 		tarjeta1.setAnhoCaducidad(2030);
