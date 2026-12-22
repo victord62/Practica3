@@ -41,7 +41,7 @@
 			</h:outputText>
 			<h:outputText value="/#{consultaReservaBean.reserva.datosPago.anhoCaducidad}."/>
 			<br /><br />
-			<h:outputText value="Lista de habitaciones:"/>
+			<h:outputText value="#{consultaReservaBean.reserva.hotel.nombre}: Lista de habitaciones:"/>
 			<ul>
 				<ui:repeat value="#{consultaReservaBean.reserva.reservasHabitacion}" var="reservaHabitacion">
 					<li>

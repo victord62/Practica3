@@ -71,6 +71,7 @@
 <tr><td>click</td><td>name=j_idt4:j_idt9<datalist><option>name=j_idt4:j_idt9</option><option>xpath=//input[@name='j_idt4:j_idt9']</option><option>xpath=//form[@id='j_idt4']/input[4]</option><option>xpath=//input[4]</option><option>css=input[name="j_idt4:j_idt9"]</option></datalist></td><td></td></tr>
 <tr><td>assertTitle</td><td>Detalles de reserva<datalist><option>Detalles de reserva</option></datalist></td><td></td></tr>
 <tr><td>verifyText</td><td>xpath=(//h1)[1]<datalist><option>xpath=(//h1)[1]</option></datalist></td><td>Detalles de reserva</td></tr>
+<tr><td>verifyTextPresent</td><td>Hotel Gold Arcos<datalist><option>Hotel Gold Arcos</option></datalist></td><td></td></tr>
 <tr><td>verifyTextPresent</td><td>con plazo desde el 02/02/2027 hasta el 04/02/2027.<datalist><option>Completada el 21/12/2026 19:20, con plazo desde el 02/02/2027 hasta el 04/02/2027.</option><option>con plazo desde el 02/02/2027 hasta el 04/02/2027.</option></datalist></td><td></td></tr>
 <tr><td>verifyTextPresent</td><td>Realizada por Alberto Roldán Serrano, con DNI 93845729N y correo albo72@telefonica.net.<datalist><option>Realizada por Alberto Roldán Serrano, con DNI 93845729N y correo albo72@telefonica.net.</option></datalist></td><td></td></tr>
 <tr><td>verifyTextPresent</td><td>Pagada con una tarjeta de Crédito American Express, con fecha de caducidad 11/2032.<datalist><option>Pagada con una tarjeta de Crédito American Express, con fecha de caducidad 11/2032.</option></datalist></td><td></td></tr>
