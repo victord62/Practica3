@@ -51,6 +51,10 @@ public class Reserva {
 	@NotEmpty
 	private List<ReservaHabitacion> reservasHabitacion;
 	
+	@ManyToOne
+	@JoinColumn(name = "HOTEL_FK")
+	private Hotel hotel;
+	
 	public double getImporte() {
 		double importe = 0.0;
 		
