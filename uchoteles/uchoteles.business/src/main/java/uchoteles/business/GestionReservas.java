@@ -112,6 +112,10 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 			throw new InvalidDataException();
 		}
 		
+		if (comprobarDatosCliente(r.getDatosCliente()) == false) {
+			throw new InvalidDataException();
+		}
+		
 		Hotel hotelActual = hotelesDAO.hotel(h.getIdHotel());
 		if (hotelActual == null) {
 			throw new InvalidDataException();
@@ -201,24 +205,99 @@ public class GestionReservas implements IGestionReservasUsuario, IGestionReserva
 	 * @return true si son validos, false si no lo son
 	 */
 	private boolean comprobarDatosPago(DatosPago datosPago) {
+		String numTarjeta = datosPago.getNumTarjeta();
+		String cvc = datosPago.getCvc();
+		int mesCaducidad = datosPago.getMesCaducidad();
+		int anhoCaducidad = datosPago.getAnhoCaducidad();
+		TipoTarjeta tipo = datosPago.getTipo();
+		ProveedorTarjeta proveedor = datosPago.getProveedor();
+		
+		if (numTarjeta == null || cvc == null || tipo == null || proveedor == null) {
+			return false;
+		}
+		
+		boolean numTarjetaVacio = numTarjeta.trim().length() == 0;
+		boolean cvcVacio = cvc.trim().length() == 0;
+		
+		if (numTarjetaVacio || cvcVacio) {
+			return false;
+		}
+		
+		boolean numTarjetaFormato = numTarjeta.matches("[0-9]+");
+		boolean cvcFormato = cvc.matches("[0-9]+");
+		boolean mesCaducidadFormato = mesCaducidad >= 1 && mesCaducidad <= 12;
+		boolean anhoCaducidadFormato = anhoCaducidad >= 2000 && anhoCaducidad <= 9999;
+		
+		if (!numTarjetaFormato || !cvcFormato || !mesCaducidadFormato || !anhoCaducidadFormato) {
+			return false;
+		}
+		
 		LocalDateTime fechaActual = LocalDateTime.now();
 		int mesActual = fechaActual.getMonthValue();
 		int anhoActual = fechaActual.getYear();
-		int mesCaducidad = datosPago.getMesCaducidad();
-		int anhoCaducidad = datosPago.getAnhoCaducidad();
-		boolean valido = true;
 		
 		if (anhoCaducidad <= anhoActual) {
 			if (anhoCaducidad == anhoActual) {
 				if (mesCaducidad < mesActual) {
-					valido = false;
+					return false;
 				}
 			} else {
-				valido = false;
+				return false;
 			}
 		}
 		
-		return valido;
+		return true;
+	}
+	
+	/**
+	 * Metodo auxiliar para comprobar la validez de los datos del cliente
+	 * @param datosCliente los datos del cliente que se desean comprobar
+	 * @return true si son validos, false si no lo son
+	 */
+	private boolean comprobarDatosCliente(DatosCliente datosCliente) {
+		String dni = datosCliente.getDni();
+		String nombre = datosCliente.getNombre();
+		String apellido1 = datosCliente.getPrimerApellido();
+		String apellido2 = datosCliente.getSegundoApellido();
+		String email = datosCliente.getEmail();
+		
+		if (dni == null || nombre == null || apellido1 == null || email == null) {
+			return false;
+		}
+		
+		boolean dniVacio = dni.trim().length() == 0;
+		boolean nombreVacio = nombre.trim().length() == 0;
+		boolean apellido1Vacio = apellido1.trim().length() == 0;
+		boolean apellido2Vacio;
+		boolean emailVacio = email.trim().length() == 0;
+		
+		if (apellido2 == null) {
+			apellido2Vacio = false;
+		} else {
+			apellido2Vacio = apellido2.trim().length() == 0;
+		}
+		
+		if (dniVacio || nombreVacio || apellido1Vacio || apellido2Vacio || emailVacio) {
+			return false;
+		}
+		
+		boolean dniFormato = dni.matches("[0-9]{8}[A-Z]{1}");
+		boolean nombreFormato = nombre.matches("[A-Za-zÀ-ÖØ-öø-ÿ ]+");
+		boolean apellido1Formato = apellido1.matches("[A-Za-zÀ-ÖØ-öø-ÿ ]+");
+		boolean apellido2Formato;
+		boolean emailFormato = email.matches(".+@.+\\.[A-Za-z]{2,}");
+		
+		if (apellido2 == null) {
+			apellido2Formato = true;
+		} else {
+			apellido2Formato = apellido2.matches("[A-Za-zÀ-ÖØ-öø-ÿ ]+");
+		}
+		
+		if (!dniFormato || !nombreFormato || !apellido1Formato || !apellido2Formato || !emailFormato) {
+			return false;
+		}
+		
+		return true;
 	}
 	
 	@Override
